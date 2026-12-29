@@ -1,0 +1,7 @@
+# Quem pensa em cada etapa. O modelo é um NÍVEL do ~/.config/inema/modelos.env: SUPER, TOPO, EXECUTOR ou MENOR.
+# Trocar o modelo de verdade = lá, nunca aqui. Só assinatura (claude ou codex); este projeto não tem código de API.
+assunto_normal: {motor: codex, nivel: EXECUTOR, timeout: 900}
+assunto_melhor: {motor: claude, nivel: SUPER, timeout: 1500}
+viral_normal:   {motor: codex, nivel: EXECUTOR, timeout: 900}
+viral_melhor:   {motor: claude, nivel: SUPER, timeout: 1500}
+canal:          {motor: codex, nivel: MENOR, timeout: 600}

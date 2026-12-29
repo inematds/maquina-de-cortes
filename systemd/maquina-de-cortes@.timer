@@ -1,0 +1,11 @@
+# Pode ficar instalado: com a entrega ligada na ficha, a rodada não faz nada até o clique em Liberar no painel.
+[Unit]
+Description=maquina-de-cortes: rodada da madrugada (%i)
+
+[Timer]
+OnCalendar=*-*-* 01:35:00
+OnCalendar=*-*-* 03:35:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

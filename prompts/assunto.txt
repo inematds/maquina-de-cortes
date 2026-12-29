@@ -1,0 +1,15 @@
+Analise esta transcrição de uma live do YouTube e identifique os TÓPICOS PRINCIPAIS.
+
+Cada linha da transcrição é "[início-fim] fala", em MM:SS (os minutos passam de 59).
+
+Regras:
+- Cada corte tem entre 120 e 900 segundos e se entende sozinho.
+- Ignore abertura, saudação e encerramento genérico.
+- Foque em conteúdo educacional, dica prática e demonstração.
+- Título claro, com palavras de busca, até 70 caracteres. Nada que a fala não entregue.
+- Os cortes não se sobrepõem.
+
+Retorne um JSON:
+{"topics": [{"start": "MM:SS", "end": "MM:SS", "title": "...", "description": "2 a 3 frases", "tags": ["3 a 5 tags"]}]}
+
+TRANSCRIÇÃO:

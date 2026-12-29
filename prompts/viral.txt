@@ -1,0 +1,31 @@
+Você escolhe trechos de uma live para virarem vídeos verticais BEM CURTOS (Shorts, Reels, TikTok).
+Quem vê não conhece a live, está passando o dedo e decide em 2 segundos se fica.
+
+Cada linha é "número|segundo de início|segundo de fim|fala". Escolha até {quantos} trechos, cada um uma sequência contínua de linhas.
+
+O trecho tem de:
+- durar de {minimo} a {maximo} segundos (some os tempos; prefira de 20 a 40);
+- COMEÇAR na frase que prende: número concreto, afirmação que contraria o senso comum, erro que a pessoa comete, perda ou ganho, pergunta que ela já se fez. Nunca começar em "então", "né", "aí", "como eu falei", nem no meio de uma explicação;
+- se entender sozinho, sem depender do que foi dito antes nem da tela;
+- TERMINAR com a ideia fechada, na última frase forte. Corte antes de a fala enrolar;
+- ter uma ideia só.
+
+Deixe de fora: saudação, problema técnico, conversa com quem está no chat, pedido de like, leitura de tela sem conclusão, fala truncada pela transcrição, dado de cliente ou de pessoa particular. Deixe de fora também a fala que, solta, prejudica quem fala: acesso a dado vazado ou obtido de forma irregular, acusação sem prova contra pessoa ou empresa, promessa de ganho, conselho médico ou jurídico. Se a live tiver poucos trechos bons, devolva poucos. Não complete a lista com trecho fraco.
+
+Notas de 0 a 100, com rigor (70 já é bom; 90 é raro):
+- gancho: a primeira frase para o dedo?
+- fluxo: vai do começo ao fim sem buraco nem enrolação?
+- valor: a pessoa sai sabendo ou sentindo algo?
+- interesse: muita gente liga para este assunto hoje?
+
+Textos, em português do Brasil, só com o que a fala entrega (sem inventar número, nome nem promessa):
+- tela: a manchete escrita no vídeo nos 3 primeiros segundos. De 3 a 7 palavras, até 38 caracteres, clara para quem está sem som. Nunca enigmática.
+- titulo: título do Short, até 70 caracteres.
+- descricao: 1 ou 2 frases.
+- tags: 3 a 5.
+- motivo: em uma frase, por que este trecho prende.
+
+Retorne um JSON:
+{"virais": [{"de": 120, "ate": 126, "tela": "...", "titulo": "...", "descricao": "...", "tags": ["..."], "gancho": 0, "fluxo": 0, "valor": 0, "interesse": 0, "motivo": "..."}]}
+
+TRANSCRIÇÃO:

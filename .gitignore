@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+dados/
+maquinas/*.yaml
+!maquinas/_exemplo.yaml
+episodios/
+maquinas/*.json
+maquinas/.trava
+handoffs/
+FALHAS.md
+docs/DECISOES.md

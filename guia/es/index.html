@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máquina de Cortes — tu directo se convierte en clips listos</title>
+<meta name="description" content="Haces el directo y los mejores momentos se quedan guardados en el archivo. La Máquina de Cortes los separa, los monta y te muestra todo en un panel. Nada se publica sin tu autorización.">
+<meta property="og:title" content="Tu directo tiene diez videos escondidos dentro">
+<meta property="og:description" content="Clips por tema y virales, y tú eliges el canal. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/maquina-de-cortes/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/maquina-de-cortes/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/maquina-de-cortes/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/maquina-de-cortes/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar al contenido</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">✂️ Máquina de Cortes</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#quem">Por dónde empezar</a><a href="#passos">Cómo hacerlo</a><a href="#jeitos">3 opciones</a><a href="#custos">Cuánto cuesta</a><a href="#comecar">Consigue el kit</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Máquina de Cortes</span> <span class="esp">x4v, para quienes hacen directos en YouTube</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tú haces el directo.</span> <span class="l">Salen clips listos.</span> <span class="l">Tú decides qué sale.</span></span>
+</h1>
+<p class="lead">El directo termina y los mejores momentos quedan perdidos en dos horas de video. Máquina de Cortes encuentra esos momentos, arma cada uno y muestra todo en un panel en tu computadora. Descartas lo que no te gustó, eliges los canales y solo entonces empieza a entregar.</p>
+</div>
+<figure class="f2"><img alt="Banner de Máquina de Cortes: tu directo se convierte en clips listos" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver las 3 opciones</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit es gratis y abierto. La IA usa una suscripción de Claude o de ChatGPT.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas una computadora con Linux que quede encendida.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cada clip sale en un solo canal, sin repetir el video.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Una cinta de video larga que se separa en pedazos iluminados" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para qué sirve este kit</p>
+<p class="frase"><strong>Quieres aprovechar todo el directo, y no solo el día en que salió al aire.</strong> Este kit gratuito corta el directo por ti y deja tres decisiones en tus manos:</p>
+<ul class="tres-j">
+<li>qué clip sale: por tema, viral muy corto o los dos;</li>
+<li>a qué canal va cada clip;</li>
+<li>cuándo la máquina empieza a trabajar sola.</li>
+</ul>
+<p class="mut">Un clip es un fragmento del directo que se convierte en un video propio. La máquina corta y lo manda a la fila; quien publica en YouTube es otro kit gratuito, el <a href="https://inematds.github.io/yt-pub-x3/guia/es/" target="_blank" rel="noopener">yt-pub-x3</a>.</p>
+<p class="analogia"><b>Como en el día a día:</b> la cocina separa y arma los platos, pero ninguno llega a la mesa antes de que lo pruebes. El panel es el mostrador: miras, quitas lo que no quieres y das el visto bueno.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por dónde empezar</p>
+<h2>Elige la frase que te describe</h2>
+<p class="sub">Son tres opciones. Puedes empezar por cualquiera.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Una cinta de video cortada en trozos largos y cortos" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · El tipo de corte</span><b>“Mi directo dura dos horas y nadie lo ve completo.”</b><span class="mp-d">Quieres separarlo por tema o encontrar las partes que enganchan.</span></a>
+<a class="mp" href="#parte-2"><img alt="Una vía que se divide en varios caminos iluminados" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · El canal</span><b>“Tengo más de un canal y no quiero repetir videos.”</b><span class="mp-d">Quieres cada corte en el lugar correcto, una sola vez.</span></a>
+<a class="mp" href="#parte-3"><img alt="Una palanca grande esperando que alguien la accione" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · La aprobación</span><b>“Me da miedo publicar algo sin verlo.”</b><span class="mp-d">Quieres revisar todo antes de activar el modo automático.</span></a>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Las etapas de la Máquina de Cortes, del directo al video en la fila" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo hacerlo</p>
+<h2>Del directo al corte en la fila, en 4 pasos</h2>
+<p class="sub">Tú haces el primero y el tercero. Los demás los hace la máquina.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Dices de dónde viene el directo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Indicas el canal del directo, eliges el tipo de corte y marcas los canales que pueden recibirlo.</p></div>
+<p class="porque"><span>Por qué</span> La máquina solo trabaja con lo que marcaste.</p>
+<a class="ir" href="#parte-1">Hacerlo ahora, en la elección 1</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>La máquina encuentra y arma los fragmentos</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Descarga el directo y obtiene la transcripción, que es lo hablado puesto por escrito. Si YouTube no tiene subtítulos, lo transcribe en tu computadora.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Lee la transcripción y elige dónde empieza y termina cada corte, con título y descripción.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Corta y arma los videos.</p></div>
+<p class="porque"><span>Por qué</span> Elegir el fragmento exige leer; cortar el video es trabajo de un programa y no gasta IA.</p>
+<a class="ir" href="#parte-1">Hacerlo ahora, en la elección 1</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Revisas el panel y das luz verde</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Miras los cortes, descartas los que no te gustaron y haces clic en “Liberar a máquina” (Poner en marcha la máquina). Abrir la página no autoriza nada.</p></div>
+<p class="porque"><span>Por qué</span> Es tu nombre el que está en el canal. El primer sí siempre es tuyo.</p>
+<a class="ir" href="#parte-3">Hacerlo ahora, en la elección 3</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Los cortes entran en la fila de publicación</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Entrega los virales de mayor a menor puntaje de gancho, con un límite diario en cada canal. El yt-pub-x3 publica en sus horarios y crea la miniatura de los cortes largos.</p></div>
+<p class="porque"><span>Por qué</span> Un poco cada día no satura el canal ni deja atrás tus videos nuevos.</p>
+<a class="ir" href="#parte-2">Hacerlo ahora, en la elección 2</a></article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 elecciones</p>
+<h2>¿Qué decides antes de que la máquina empiece a trabajar?</h2>
+<p class="sub">Es como encargar un pastel: el sabor, para quién es y la hora de entrega.</p>
+<nav class="trilha" aria-label="Las 3 elecciones"><a href="#parte-1">1. El tipo de corte</a><a href="#parte-2">2. El canal</a><a href="#parte-3">3. La aprobación</a></nav>
+
+
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">¿Qué clip sale de tu live?</h3>
+<p class="resposta">Eliges entre dos tipos, o te quedas con <b>los dos</b>. El clip <b>por tema</b> divide el directo según los temas, en video horizontal. El <b>viral muy corto</b> busca las partes que atrapan y arma un video vertical.</p>
+</div><figure><img alt="Dos trozos de cinta de video, uno largo y uno corto, lado a lado" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia el tipo y mira qué sale de la misma live</h4>
+<div class="ops" data-grupo role="group" aria-label="Tipo de clip"><button type="button" data-ver="a">Por tema</button><button type="button" data-ver="v">Viral muy corto</button><button type="button" data-ver="d">Los dos</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="a"><h5>Videos horizontales, de 2 a 15 minutos</h5><p>Uno por cada tema que trató el directo. Sirven para quien quiere entender ese tema con calma.</p></div>
+<div class="cx" data-caso="v"><h5>Videos verticales, de hasta 59 segundos</h5><p>Cada uno trae el titular en pantalla, subtítulos palabra por palabra y un puntaje de 0 a 100. Por debajo de 70, la máquina ni lo arma.</p></div>
+<div class="cx" data-caso="d"><h5>La misma live da los dos tipos</h5><p>El límite diario vale para cada tipo: el viral no le quita el lugar al clip por tema. Tarda más y gasta más IA.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Ver los primeros clips de tu live</h4></div>
+<ol class="faz">
+<li><div><h5>Tú haces</h5><p>En el panel, toca el tipo de clip y la potencia de la IA: “Normal” o “Melhor” (Más potente).</p></div><div><h5>Aparece</h5><p>Un ✓ en el botón elegido y el aviso <code>Salvo.</code> (en portugués)</p></div><div><h5>Si algo falla</h5><p>Si el botón vuelve a como estaba, el mensaje en rojo explica el motivo.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Corta esta live para que yo la vea, sin entregar nada: [enlace del directo].”</p></div><div><h5>Aparece</h5><p>Los clips aparecen en el panel, cada uno con su video para verlo.</p></div><div><h5>Si algo falla</h5><p>De una live sin voz no salen clips. La máquina avisa que no encontró la transcripción.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Ana dio una clase en vivo de una hora con cinco temas. Quiere que el alumno encuentre el tema que busca. ¿Qué tipo sirve mejor?</p>
+<div class="ops"><button type="button" data-q="El viral toma solo la parte que atrapa, en hasta 59 segundos. El tema completo no cabe.">Viral muy corto</button><button type="button" data-q="ok|Correcto. Cada tema se convierte en su propio video, con inicio, desarrollo y final.">Por tema</button><button type="button" data-q="Los dos salen de la misma live, pero les sirven a personas distintas.">Da igual</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Qué es el puntaje del viral?</summary><p>Es cuánto atrapa esa parte, según la IA: gancho, fluidez, valor e interés. Sirve para comparar las partes de una misma live. No predice cuántas personas lo van a ver.</p></details>
+<details><summary>¿Qué cambia con la IA Mejor?</summary><p>Usa el modelo más potente que tengas en tu panel de modelos para elegir las partes. Suele valer más la pena en el viral, y gasta más del límite de tu plan.</p></details>
+<details><summary>¿Y si un clip viral sale con fallas?</summary><p>Antes de mostrarlo, el programa revisa imagen, sonido y texto. El clip con problemas queda en el panel como rechazado, con el motivo escrito, y no sale.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> una entrevista larga se convierte en el reportaje completo y también en la frase de portada. Las dos salen de la misma conversación.</p>
+<p class="guarde"><span>Recuerda esto</span> Por tema enseña. El viral atrae. Puedes tener los dos.</p>
+</article>
+
+
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">¿A qué canal va cada clip?</h3>
+<p class="resposta">Solo a los canales que <b>elijas</b>, y <b>cada clip sale en un solo canal</b>. El mismo video nunca se repite en otro. Si no eliges ninguno, sale en el canal del propio directo.</p>
+</div><figure><img alt="Una pieza de video que avanza por un solo riel entre varios" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia las opciones y mira dónde sale un clip sobre robots</h4>
+<div class="ops" data-grupo role="group" aria-label="Canales elegidos"><button type="button" data-ver="n">Ningún canal</button><button type="button" data-ver="u">Solo Familia</button><button type="button" data-ver="m">Familia y Robótica</button></div>
+<div class="ops" data-grupo role="group" aria-label="¿El tema decide?"><button type="button" data-ver="0">El tema no decide</button><button type="button" data-ver="1">El tema decide</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="n+0"><h5>Sale en el canal del propio directo</h5><p>Si no eliges, nada va a otro lugar.</p></div>
+<div class="cx" data-caso="n+1"><h5>Sale en el canal del propio directo</h5><p>No hay ningún canal elegido para que la IA compare.</p></div>
+<div class="cx" data-caso="u+0"><h5>Sale en el canal Familia</h5><p>Es el único elegido, así que recibe todos los clips.</p></div>
+<div class="cx" data-caso="u+1"><h5>El clip te espera</h5><p>Un robot no encaja con Familia. El clip no cae en un canal que no elegiste: el panel te avisa y espera.</p></div>
+<div class="cx" data-caso="m+0"><h5>Sale en uno de los dos, por turnos</h5><p>Un clip va a Familia, el siguiente a Robótica, y así sucesivamente.</p></div>
+<div class="cx" data-caso="m+1"><h5>Sale solo en el canal Robótica</h5><p>La IA lee el clip y elige, entre los marcados, el que mejor encaja.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo se hace</p>
+<h4 class="faca-t">Decir quién recibe, sin repetir videos</h4></div>
+<ol class="faz">
+<li><div><h5>Tú haces</h5><p>En el panel, toca los canales que van a recibir. Si quieres, activa “O assunto decide o canal?” (¿El tema decide el canal?).</p></div><div><h5>Aparece</h5><p>Cada clip muestra <code>Vai para</code> (“Va a”) (en portugués) y el nombre del canal.</p></div><div><h5>Si algo sale mal</h5><p>Un clip con aviso rojo no encajó con ningún canal elegido. Marca otro canal o descarta el clip.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Bruno marcó dos canales y no dejó que el tema decidiera. Un clip ya salió en el primer canal. Después, Bruno cambia los canales marcados. ¿Qué pasa con ese clip?</p>
+<div class="ops"><button type="button" data-q="No. El mismo video nunca va a dos canales.">Sale también en el canal nuevo</button><button type="button" data-q="ok|Correcto. Cambiar los canales solo afecta a lo que todavía no ha salido.">Nada: ya salió</button><button type="button" data-q="No. El sistema no toca lo que ya se publicó.">Se borra del primer canal</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Cómo sabe la IA con qué canal encaja?</summary><p>Escribes, en una línea, quién ve cada canal. La IA compara esa línea con el título y la descripción del clip.</p></details>
+<details><summary>¿El canal del directo sigue recibiendo clips?</summary><p>Solo si también marcas su nombre. Aparece al principio de la lista.</p></details>
+<details><summary>¿El clip va a otras redes?</summary><p>Si el canal tiene redes conectadas en yt-pub-x3, el clip viral, que es vertical, también va a ellas. El clip por tema se queda en YouTube.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el cartero entrega cada carta en una sola dirección. Si la dirección no sirve, la carta vuelve a ti, y no va a la casa del vecino.</p>
+<p class="guarde"><span>Recuerda esto</span> Un clip, un canal. Siempre uno de los que elegiste.</p>
+</article>
+
+
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">¿Cuándo empieza la máquina a trabajar sola?</h3>
+<p class="resposta"><b>Solo después de tu clic en “Liberar a máquina” (Poner en marcha la máquina).</b> Hasta entonces, no corta de madrugada ni entrega nada, aunque esté instalada. Después del clic, busca un directo nuevo cada madrugada.</p>
+</div><figure><img alt="Una palanca iluminada junto a una cinta transportadora detenida" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Avanza y mira qué hace la máquina en cada momento</h4>
+<div class="ops" data-grupo role="group" aria-label="Momento"><button type="button" data-ver="i">Instalada</button><button type="button" data-ver="p">Abriste el panel</button><button type="button" data-ver="l">Diste permiso</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="i"><h5>Detenida</h5><p>Llega la hora de la madrugada y termina sin hacer nada. Solo se corta la prueba que le pidas a la IA.</p></div>
+<div class="cx" data-caso="p"><h5>Todavía detenida</h5><p>Mirar no le da permiso. Puedes ver, descartar y cambiar tus elecciones cuando quieras.</p></div>
+<div class="cx" data-caso="l"><h5>Trabajando</h5><p>Corta un directo nuevo por día y entrega poco a poco. La parte de arriba del panel muestra lo que se hizo, lo que está listo y lo que ya se publicó.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Mirar todo y dar el primer sí</h4></div>
+<ol class="faz">
+<li><div><h5>Tú haces</h5><p>Mira los cortes y toca <b>Descartar</b> (Descartar el clip) en los que no quieras.</p></div><div><h5>Aparece</h5><p>El corte queda marcado como <code>Descartado: não sai</code> (“Descartado: no sale”). (en portugués)</p></div><div><h5>Si algo sale mal</h5><p>¿Cambiaste de idea? Toca <b>Trazer de volta</b> (Recuperar).</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Me gustó la prueba. Activa la entrega en la ficha y programa la ronda de la madrugada. No des el permiso por mí.”</p></div><div><h5>Aparece</h5><p>En el panel, el recuadro <code>Parada até você liberar</code> (“Detenida hasta que des permiso”) (en portugués), con el botón. La máquina sigue detenida.</p></div><div><h5>Si algo sale mal</h5><p>Si el botón no aparece, la entrega sigue desactivada en la ficha. Pídele a la IA que lo revise.</p></div></li>
+<li><div><h5>Tú haces</h5><p>Toca <b>Liberar a máquina</b> (Poner en marcha la máquina).</p></div><div><h5>Aparece</h5><p>Arriba, <code>Rodando</code> (“Funcionando”) (en portugués) en lugar de <code>Parada</code> (“Detenida”).</p></div><div><h5>Si algo sale mal</h5><p>Si algo falla, sigue detenida y el mensaje dice por qué.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Carla instaló la máquina el lunes y recién abrió el panel el miércoles, sin hacer clic en nada. ¿Cuántos cortes salieron?</p>
+<div class="ops"><button type="button" data-q="No. Antes del clic, la ronda de la madrugada termina sin hacer nada.">Los de dos madrugadas</button><button type="button" data-q="ok|Correcto. Sin el clic en &quot;Liberar a máquina&quot; (Poner en marcha la máquina), no se entrega nada.">Ninguno</button><button type="button" data-q="Abrir el panel no le da permiso. Falta el clic.">Solo los del miércoles</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿Y si ya uso yt-pub-x3 para cortar?</summary><p>Con el clic, deja de cortar ese canal y la máquina se encarga, en un solo paso. Los cortes por tema que ambos hayan hecho del mismo live no salen repetidos.</p></details>
+<details><summary>¿Cómo la detengo después?</summary><p>Pídele a tu IA que detenga la máquina: el README explica el paso. Lo que ya entró en la fila de publicación se queda ahí hasta que lo quites.</p></details>
+<details><summary>¿Y si quiero rehacer un directo?</summary><p>Se puede cortar de nuevo. La elección nueva reemplaza a la anterior, y el fragmento que ya salió no se envía otra vez.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el horno nuevo ya está enchufado, pero solo calienta cuando giras la perilla.</p>
+<p class="guarde"><span>Recuerda esto</span> Instalar no es encender. Quien enciende eres tú.</p>
+</article>
+
+<div class="lado"><h3>Las 3 elecciones lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Elección</th><th>Si no cambias nada</th><th>¿Se puede cambiar después?</th></tr></thead><tbody>
+<tr><th>1 · El tipo de corte</th><td data-c="Si no cambias nada">Por tema, con la IA Normal</td><td data-c="¿Se puede cambiar después?">Sí, vale para las próximas transmisiones en vivo</td></tr>
+<tr><th>2 · El canal</th><td data-c="Si no cambias nada">Todo se publica en el canal del propio directo</td><td data-c="¿Se puede cambiar después?">Sí, vale para lo que aún no se publicó</td></tr>
+<tr><th>3 · La autorización</th><td data-c="Si no cambias nada">La máquina queda detenida</td><td data-c="¿Se puede cambiar después?">Sí, se puede volver a detener</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos dudas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿La máquina publica sola?</h3>
+<p class="sub">Ella no publica: entrega a la fila de yt-pub-x3, que publica en los horarios que marcaste ahí.</p>
+<div class="duas">
+<div class="bloco"><h3>Lo que hace</h3><ul class="lista sim">
+<li><div><strong>Corta y arma</strong><span>el video, el título y la descripción de cada clip.</span></div></li>
+<li><div><strong>Elige el canal</strong><span>entre los que marcaste.</span></div></li>
+<li><div><strong>Muestra el resultado</strong><span>el panel dice si cada clip está en la fila o ya se publicó.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Lo que queda a cargo de yt-pub-x3</h3><ul class="lista">
+<li><div><strong>La hora de publicar</strong><span>y la cuenta de YouTube de cada canal.</span></div></li>
+<li><div><strong>La portada</strong><span>de los clips por tema. El viral no lleva portada: el titular ya está en el video.</span></div></li>
+</ul></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la costurera hace la ropa; la tienda la pone en la vitrina a la hora correcta.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Un clip con puntaje alto tendrá muchas vistas?</h3>
+<p class="sub">No se puede prometer. El puntaje dice que ese fragmento atrapa más que los otros del mismo en vivo.</p>
+<div class="duas">
+<div class="bloco"><h3>Para qué sirve el puntaje</h3><p>Para que la máquina envíe primero el mejor fragmento y deje fuera el flojo. Y para que sepas dónde mirar primero.</p></div>
+<div class="bloco"><h3>Lo que no sabe</h3><p>El tamaño de tu canal, el día, lo que está de moda y el gusto de tu público. Eso solo se ve después de publicar.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el profesor puede decir cuál fue la mejor redacción de la clase. No puede decir si va a ganar el concurso.</p>
+</div>
+</div></section>
+
+
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué consume IA</h2>
+<p class="sub">La guía y el kit son gratis. Necesitas tener ya una suscripción a Claude o a ChatGPT y una computadora con Linux: revisa el precio de las suscripciones en el sitio oficial de cada una. La máquina no usa ningún servicio que se cobre por uso.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA por suscripción</h3><p>Lee lo que se dice en el directo y elige los fragmentos. Consume el límite de uso que ya incluye tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa en tu máquina</h3><p>Descarga, transcribe, corta, arma y revisa. No consume IA; consume tiempo de la computadora.</p></div>
+<div class="cu-c"><h3>🔌 Servicio cobrado por uso</h3><p>Ninguno en esta máquina. Las miniaturas se hacen después, con yt-pub-x3, usando el generador que elijas ahí.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Encontrar el directo nuevo y descargarlo</td><td data-l="Quién lo hace">⚙️ El programa</td><td data-l="Qué consume">nada de IA</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Transcribir, si faltan subtítulos</td><td data-l="Quién lo hace">⚙️ El programa, en tu computadora</td><td data-l="Qué consume">nada de IA; usa la tarjeta gráfica</td><td data-l="Dónde se cambia el modelo">no usa modelo de suscripción</td></tr>
+<tr><td data-l="Etapa">Elegir los fragmentos, IA Normal</td><td data-l="Quién lo hace">🧠 IA</td><td data-l="Qué consume">límite de tu plan</td><td data-l="Dónde se cambia el modelo"><code>INEMA_CODEX_EXECUTOR</code></td></tr>
+<tr><td data-l="Etapa">Elegir los fragmentos, IA Mejor</td><td data-l="Quién lo hace">🧠 IA</td><td data-l="Qué consume">más del límite de tu plan</td><td data-l="Dónde se cambia el modelo"><code>INEMA_CLAUDE_SUPER</code></td></tr>
+<tr><td data-l="Etapa">Elegir el canal según el tema</td><td data-l="Quién lo hace">🧠 IA</td><td data-l="Qué consume">poco del límite de tu plan</td><td data-l="Dónde se cambia el modelo"><code>INEMA_CODEX_MENOR</code></td></tr>
+<tr><td data-l="Etapa">Cortar, armar y revisar el video</td><td data-l="Quién lo hace">⚙️ El programa</td><td data-l="Qué consume">nada de IA</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Mirar, descartar y aprobar</td><td data-l="Quién lo hace">🙋 Tú</td><td data-l="Qué consume">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Los tres nombres son ajustes que tu IA cambia por ti. Están en el archivo <code>modelos.env</code>. Cuál de ellos usa cada etapa está en <code>lib/ia.yaml</code>.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Lo que necesitas tener, y lo que el kit no promete</h2>
+<div class="duas">
+<div class="bloco"><h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Linux que se quede encendida.</strong><span>El trabajo pesado se hace de madrugada. Cortar por tema un directo con subtítulos no necesita tarjeta gráfica. Para clips virales y lives sin subtítulos, la tarjeta acorta mucho la espera.</span></div></li>
+<li><div><strong>Una suscripción a Claude o a ChatGPT.</strong><span>La IA Normal usa Codex, de ChatGPT. La IA “Melhor” (Más potente) usa Claude Code. El README muestra cómo usar solo uno.</span></div></li>
+<li><div><strong>Tres kits gratuitos al lado.</strong><span>inemavox (transcripción), podcast-em-shorts (montaje del clip viral) e yt-pub-x3 (publicación). Tu IA los instala cuando le dices que sí.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Vistas.</strong><span>El puntaje compara fragmentos del mismo live, no predice la audiencia.</span></div></li>
+<li><div><strong>Una selección perfecta.</strong><span>A veces la IA se equivoca de fragmento o de título. Por eso existe el panel, con el botón para descartar.</span></div></li>
+<li><div><strong>Funcionar en Windows o Mac.</strong><span>Se creó y se probó en Linux, en diciembre de 2026.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué viene en el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te sirve para convertir cada directo en clips listos. Eliges qué se publica y en qué canal. Para eso, recibes todo lo que está en la lista de abajo. Es gratis y viene en una sola carpeta.</p>
+<div class="duas">
+<div class="bloco"><h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Panel en tu computadora</strong><span>muestra los números, los videos y los botones para elegir, descartar y aprobar.</span></div></li>
+<li><div><strong>Corte por tema</strong><span>divide el directo por temas, en videos de 2 a 15 minutos.</span></div></li>
+<li><div><strong>Corte viral</strong><span>encuentra las partes que enganchan y las arma en vertical, con titular y subtítulos.</span></div></li>
+<li><div><strong>Elección del canal</strong><span>manda cada clip a uno solo de los canales que marcaste.</span></div></li>
+<li><div><strong>Ronda de madrugada</strong><span>busca transmisiones nuevas, las corta y entrega los clips poco a poco, después de tu sí.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Y lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha de ejemplo</strong><span>el modelo comentado para indicar el canal de la transmisión, los canales que reciben y los límites.</span></div></li>
+<li><div><strong>Instrucciones listas para la IA</strong><span>los textos que le enseñan a elegir las partes y el canal. Puedes adaptarlos a tu manera.</span></div></li>
+<li><div><strong>Lista de nombres</strong><span>corrige los nombres propios que la transcripción suele escribir mal.</span></div></li>
+<li><div><strong>Pruebas</strong><span>58 verificaciones automáticas, sin usar IA ni publicar nada.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Consigue el kit</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Instala uno de estos programas en la computadora: <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> o <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>. Son la versión de la IA que trabaja con archivos; el ChatGPT del navegador no sirve para esto. Entra con tu suscripción.</p></li>
+<li><p>Crea una carpeta vacía para el proyecto y abre el programa en ella. En Linux: haz clic derecho dentro de la carpeta, elige abrir en la terminal (la ventana donde le escribes a la computadora) y escribe el nombre del programa.</p></li>
+<li><p>Pega la instrucción de abajo. La IA explica el kit y revisa qué falta en tu equipo.</p></li>
+<li><p>Di que sí, mira los primeros cortes en el panel y vuelve a las <a href="#jeitos">3 opciones</a> para decidir.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. No necesitas entenderlo, solo copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/maquina-de-cortes (el README explica todo, incluida la instalación). Explícame con palabras sencillas qué hace y qué no hace. Revisa si mi computadora tiene lo que pide y dime qué falta. No instales ni cambies nada antes de que yo diga que sí. Cuando diga que sí: descarga el kit y los tres proyectos que usa, crea conmigo la ficha de mi canal y ejecuta las pruebas. Después corta una transmisión mía solo para que yo la vea, con la entrega desactivada, y abre el panel. Nunca hagas clic en “Liberar a máquina” (Poner en marcha la máquina) por mí.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Las <a href="#jeitos">3 opciones</a> tienen dibujos para que interactúes aquí mismo.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador: tu IA lo descarga y lo prepara. El repositorio es <a href="https://github.com/inematds/maquina-de-cortes" target="_blank" rel="noopener">github.com/inematds/maquina-de-cortes</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos, los archivos y dónde configurar cada cosa están en el <a href="https://github.com/inematds/maquina-de-cortes/blob/main/README.es.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Lo que ya se comprobó</h2>
+<div class="numeros">
+<div class="numero"><b>22</b><span>cortes hechos en el primer ensayo, con dos directos reales: 16 por tema y 6 virales.</span></div>
+<div class="numero"><b>2 de 6</b><span>virales rechazados por la propia máquina antes de llegar a la fila.</span></div>
+<div class="numero"><b>58 de 58</b><span>pruebas automáticas aprobadas. Una de ellas demuestra que el mismo video no sale en dos canales.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Medido el 29 de diciembre de 2026, en Linux. Las pruebas están en la carpeta tests del kit.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Tu IA instala todo y te lo explica. Después, usas el panel con botones.</p></details>
+<details><summary>¿Se publicará algún video sin que yo lo vea?</summary><p>Antes de que hagas clic en “Liberar a máquina” (Poner en marcha la máquina), no. Después, la máquina entrega sola los clips nuevos. En el panel puedes descartar los que aún no se han publicado.</p></details>
+<details><summary>¿Puedo usarla en más de un canal de directos?</summary><p>Sí. Cada canal de origen tiene su ficha, con sus propias opciones.</p></details>
+<details><summary>¿Necesito yt-pub-x3?</summary><p>Para publicar, sí. Si solo quieres cortar y ver en el panel, no.</p></details>
+<details><summary>¿Puedo cortar el directo de otra persona?</summary><p>Solo con su autorización. La máquina se creó para tus directos.</p></details>
+<details><summary>¿Cuánto espacio ocupa?</summary><p>En los directos medidos aquí, de 0,4 a 0,6 GB cada uno, más los clips. La carpeta de los directos puede estar en otro disco.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Cuántos videos buenos están guardados dentro de tus transmisiones en vivo?</h2>
+<p>La guía y el kit Máquina de Cortes son gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/maquina-de-cortes" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Máquina de Cortes · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/maquina-de-cortes" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Siguiente: ", "voltar": "Volver: ", "pegar": "Conseguir el kit", "ainda": "Todavía no. "};
+(function(){
+  var K='maquina-de-cortes-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>

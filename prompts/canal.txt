@@ -1,0 +1,8 @@
+Diga em que canais cada vídeo combina, pelo público de cada canal.
+
+- Liste os canais do que mais combina para o que menos combina.
+- Só entra canal cujo público teria motivo claro para assistir. Na dúvida, deixe de fora.
+- Se nenhum combina, devolva lista vazia. Isso é uma resposta boa.
+- Use só os nomes de canal da lista.
+
+Retorne um JSON: {"cortes": {"<número do vídeo>": ["canal", "..."]}}

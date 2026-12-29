@@ -1,0 +1,20 @@
+# Uma máquina = um canal de entrada + a regra de saída. Copie para maquinas/<nome>.yaml (fica fora do git).
+nome: Minha live
+entrada:
+  canal: meucanal            # nome do canal no publicador; é o canal da origem
+  youtube_id: UCxxxxxxxx     # de onde vêm as lives
+  pasta: ~/lives             # onde ficam a live baixada, a transcrição e os cortes
+corte:
+  tipo: assunto              # assunto = longo, 16:9 · viral = bem curto, 9:16, estilo opus.pro · ambos = os dois
+  ia: normal                 # normal · melhor (o modelo mais forte do modelos.env)
+  virais_por_live: 6         # só no tipo viral
+  nota_minima: 70            # só no tipo viral: gancho abaixo disso não é montado
+saida:
+  por_assunto: false         # true = o assunto decide qual dos escolhidos recebe; false = reparte entre eles
+  max_por_canal_dia: 1       # de cada tipo; o resto espera na máquina; sai primeiro o de maior nota
+  canais: {}                 # canais que podem ser escolhidos e o público de cada um:
+  #  meucanal2: gestor e dono de empresa
+  #  meucanal3: quem está começando com IA
+  escolhidos: []             # canais que recebem. Vazio = o canal da live. Cada corte sai em um só (o painel muda isto)
+entregar: false              # false = só corta e mostra; true = põe na fila do publicador
+max_por_dia: 1               # lives cortadas por dia
