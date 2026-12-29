@@ -187,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci√
 
 ## Versi√≥n
 
-0.4.2.
+0.4.3.

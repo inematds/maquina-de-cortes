@@ -187,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.4.2.
+0.4.3.
