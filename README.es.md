@@ -159,6 +159,7 @@ Las colas son bases de datos: consúltalas y modifícalas desde los paneles, no 
 
 - **La entrega viene desactivada** (`entregar: false`) y el panel no la activa: solo se activa cambiando la ficha.
 - **Activada, todavía espera que mires el panel.** La ejecución programada no corta ni entrega hasta que hagas clic en **Liberar a máquina** (Poner en marcha la máquina), que aparece con `entregar: true`. Con `entregar: false`, solo funciona el ensayo a mano (`cortes.py cortar`). Abrir la página no la libera. El clic pasa el corte del x3 a esta máquina de una vez; si algo falla, el x3 vuelve a cortar y la máquina sigue parada. Para volver a detenerla: borra `maquinas/<nome>.liberada.json` y ejecuta `yt-pub-x3 passar-cortes <canal> --voltar`.
+- **¿Apagaste el corte del x3 antes de poner en marcha la máquina?** Los directos que salgan mientras tanto entran en la cola con el clic; los antiguos quedan fuera.
 - **El ensayo no sale repetido:** al liberar, los cortes por tema de directos que x3 ya cortó quedan fuera.
 - **Solo un sistema corta a la vez.** La máquina rechaza la entrega mientras el corte de x3 esté activado en el canal de origen.
 - **El panel no reescribe la ficha:** lo que eliges en él se guarda en `maquinas/<nome>.painel.json` y tiene prioridad sobre el tipo, la IA y las claves de la ficha.
@@ -186,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci�
 
 ## Versión
 
-0.3.1.
+0.3.2.

@@ -497,6 +497,13 @@ class SoDepoisDeOlhar(Base):
         liberacao.liberar(self.con, self.m(), lambda _: [{'video_id': 'VELHA001', 'titulo': '', 'data_live': ''}])
         self.assertEqual(self.con.execute("SELECT status FROM lives WHERE video_id='VELHA001'").fetchone()[0], 'anterior')
 
+    def test_publicador_desligado_antes_do_clique_nao_perde_live_nova(self):
+        self.x3(False)
+        lista = [{'video_id': v, 'titulo': '', 'data_live': ''} for v in ('NOVA0002', 'NOVA0001', 'JACORTOU', 'VELHA001')]
+        liberacao.liberar(self.con, self.m(), lambda _: lista)
+        self.assertEqual({r[0]: r[1] for r in self.con.execute("SELECT video_id,status FROM lives WHERE video_id!='FALTAVA1'")},
+                         {'NOVA0002': 'pendente', 'NOVA0001': 'pendente', 'JACORTOU': 'anterior', 'VELHA001': 'anterior'})
+
     def test_ensaio_sem_corte_nao_gasta_a_live_que_faltava(self):
         self.con.execute("INSERT INTO lives(maquina,video_id,status) VALUES('m','FALTAVA1','erro')")
         db.add_corte(self.con, 'm', 'FALTAVA1', 'assunto', {'ini': 1, 'fim': 200, 'arquivo': __file__, 'titulo': 'A', 'descricao': 'd'})      # ensaio pela metade

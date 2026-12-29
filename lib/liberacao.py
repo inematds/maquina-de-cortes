@@ -68,13 +68,18 @@ def liberar(con, m, listar=live.listar):
         raise live.ErroLive('a entrega está desligada na ficha (entregar: false)')
     if not entrega.aceita_corte():
         raise live.ErroLive('o publicador instalado ainda não aceita corte')
-    trabalho.sincronizar(con, m, listar)            # demora e pode falhar: vem antes de mexer no publicador
+    vistas = []                                     # da mais nova para a mais antiga
+
+    def ver(origem):
+        vistas.extend(listar(origem))
+        return vistas
+    trabalho.sincronizar(con, m, ver)               # demora e pode falhar: vem antes de mexer no publicador
     cortava = entrega.x3_ainda_corta(canal) or _trocando(ident)
     if cortava:
         _gravar(ident, {'trocando': True})
     try:
         x3 = entrega.assumir(canal)
-        fora = _acertar(con, m, x3['feitas'], x3['pendentes'], cortava)
+        fora = _acertar(con, m, x3['feitas'], x3['pendentes'], cortava, _novas(vistas, x3['feitas']))
         _gravar(ident, {'em': db.agora(), 'cortes_repetidos': fora, 'lives_que_faltavam': x3['pendentes']})
     except Exception:
         if cortava:
@@ -84,7 +89,17 @@ def liberar(con, m, listar=live.listar):
     return fora
 
 
-def _acertar(con, m, feitas, pendentes, cortava):
+def _novas(vistas, feitas):
+    """Lives mais novas que a última que o publicador conheceu: saíram depois que ele parou de cortar, à mão, antes do clique."""
+    feitas, novas = set(feitas), []
+    for l in vistas:
+        if l['video_id'] in feitas:
+            return set(novas)
+        novas.append(l['video_id'])
+    return set()                                    # ele não conhece nenhuma: nunca cortou este canal, a máquina começa de agora
+
+
+def _acertar(con, m, feitas, pendentes, cortava, novas=()):
     """Refaz do zero a situação de cada live. Pode repetir. Devolve quantos cortes do ensaio sairiam repetidos."""
     feitas, pendentes = set(feitas), set(pendentes)
     con.execute('BEGIN IMMEDIATE')
@@ -94,7 +109,7 @@ def _acertar(con, m, feitas, pendentes, cortava):
         for l in con.execute('SELECT video_id FROM lives WHERE maquina=?', (m['id'],)).fetchall():
             v = l['video_id']
             # Se o publicador vinha cortando, live que ele não conhece acabou de sair. Se não vinha, a máquina começa de agora.
-            falta = v in pendentes or (cortava and v not in feitas)
+            falta = v in pendentes or v in novas or (cortava and v not in feitas)
             # Ensaio não conta como corte feito: a rodada corta de novo, troca a escolha antiga e avisa o publicador.
             con.execute("UPDATE lives SET status=?, tentativas=0, erro='', em=? WHERE maquina=? AND video_id=?",
                         ('pendente' if falta else 'anterior', '' if falta else db.agora(), m['id'], v))

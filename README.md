@@ -159,6 +159,7 @@ As filas são bancos de dados: veja e mude pelos painéis, não direto no arquiv
 
 - **A entrega nasce desligada** (`entregar: false`) e o painel não a liga: só mudando a ficha.
 - **Ligada, ela ainda espera você olhar o painel.** A rodada agendada não corta nem entrega até o clique em **Liberar a máquina**, que aparece com `entregar: true`. Com `entregar: false`, só o ensaio à mão (`cortes.py cortar`) funciona. Abrir a página não libera. O clique passa o corte do x3 para cá de uma vez; se algo falhar, o x3 volta a cortar e a máquina segue parada. Para parar de novo: apagar `maquinas/<nome>.liberada.json` e rodar `yt-pub-x3 passar-cortes <canal> --voltar`.
+- **Desligou o corte do x3 antes de liberar?** As lives que saírem nesse meio-tempo entram na fila no clique; as antigas ficam de fora.
 - **O ensaio não sai repetido:** ao liberar, corte por assunto de live que o x3 já cortou fica de fora.
 - **Só um sistema corta por vez.** A máquina recusa a entrega enquanto o corte do x3 estiver ligado no canal da origem.
 - **O painel não reescreve a ficha:** a escolha feita nele fica em `maquinas/<nome>.painel.json` e vence o tipo, a IA e as chaves da ficha.
@@ -186,4 +187,4 @@ Testes: `python3 -m unittest tests.test_cortes` (sem IA, rede, GPU nem publicaç
 
 ## Versão
 
-0.3.1.
+0.3.2.

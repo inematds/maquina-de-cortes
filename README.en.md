@@ -159,6 +159,7 @@ The queues are databases: view and change them through the dashboards, not direc
 
 - **Delivery starts turned off** (`entregar: false`) and the dashboard doesn't turn it on: only editing the config file does.
 - **When turned on, it still waits for you to look at the dashboard.** The scheduled run does not cut or deliver until you click **Liberar a máquina** (Start the machine), which appears with `entregar: true`. With `entregar: false`, only the manual dry run (`cortes.py cortar`) works. Opening the page does not release it. The click moves x3's cutting over here in one go; if anything fails, x3 resumes cutting and the machine stays stopped. To stop it again: delete `maquinas/<nome>.liberada.json` and run `yt-pub-x3 passar-cortes <canal> --voltar`.
+- **Turned off x3's cutting before releasing?** Live streams aired in the meantime join the queue when you click; older ones stay out.
 - **The trial run doesn't go out twice:** on release, topic clips from streams that x3 has already clipped are left out.
 - **Only one system clips at a time.** The machine refuses delivery while x3 clipping is turned on for the source channel.
 - **The dashboard doesn't rewrite the config file:** the choice made there is stored in `maquinas/<nome>.painel.json` and overrides the type, the AI and the switches in the config file.
@@ -186,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.3.1.
+0.3.2.
