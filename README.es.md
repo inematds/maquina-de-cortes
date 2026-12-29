@@ -39,7 +39,7 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 
 **Las piezas principales**
 
-- **[Panel en tu ordenador](painel/index.html)**: números, vídeos y los botones para elegir, descartar y liberar.
+- **[Panel en tu ordenador](painel/index.html)**: números, la lista de cortes por directo con enlaces y lo que ya se ha publicado, los vídeos, y los botones para elegir, descartar y liberar.
 - **[Corte por tema](lib/assunto.py)**: separa el directo por temas, en vídeos de 2 a 15 minutos.
 - **[Corte viral](lib/viral.py)**: encuentra los fragmentos que enganchan y los monta en vertical, con titular y subtítulos.
 - **[Elección del canal](lib/regra.py)**: envía cada clip a uno solo de los canales que has marcado.
@@ -50,13 +50,13 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 - **[Ficha de ejemplo](maquinas/_exemplo.yaml)**: el modelo comentado para el canal del directo, los canales que reciben y los límites.
 - **[Instrucciones listas para la IA](prompts/)**: le enseñan a elegir fragmento y canal; se pueden adaptar.
 - **[Lista de nombres](marca/trocas.json)**: corrige los nombres en los que la transcripción suele equivocarse.
-- **[Pruebas](tests/test_cortes.py)**: 58 comprobaciones, sin usar IA ni publicar nada.
+- **[Pruebas](tests/test_cortes.py)**: 61 comprobaciones, sin usar IA ni publicar nada.
 
 ---
 
 ## Instalación técnica
 
-Necesitas Linux, Python 3 con `pyyaml`, `opencv` y `pillow`, `ffmpeg`, `yt-dlp`, una suscripción (Claude o Codex) y tres proyectos al lado, en `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcripción), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.es.md) (montaje vertical) y [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.es.md) 0.24.12 o más reciente (cola y publicación).
+Necesitas Linux, Python 3 con `pyyaml`, `opencv` y `pillow`, `ffmpeg`, `yt-dlp`, una suscripción (Claude o Codex) y tres proyectos al lado, en `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcripción), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.es.md) (montaje vertical) y [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.es.md) 0.25.12 o más reciente (cola y publicación).
 
 ```bash
 git clone https://github.com/inematds/maquina-de-cortes ~/projetos/maquina-de-cortes && cd ~/projetos/maquina-de-cortes
@@ -187,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci�
 
 ## Versión
 
-0.3.2.
+0.4.2.

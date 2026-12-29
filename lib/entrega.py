@@ -71,6 +71,29 @@ def situacao(con, m, agora=time.monotonic):
     return r
 
 
+_listas = {}
+
+
+def video_ok(p):
+    """O caminho vem do publicador e pode ser um atalho para outro disco: vale o arquivo de verdade. Devolve ele, ou ''."""
+    p = os.path.realpath(p)
+    return p if p.lower().endswith('.mp4') and os.path.isfile(p) else ''
+
+
+def do_publicador(m, agora=time.monotonic):
+    """Todos os cortes de live que estão no publicador deste canal, por 20 s. {} = ele não respondeu."""
+    canal, chave = m['entrada']['canal'], (config.x3(), m['entrada']['canal'])
+    if chave not in _listas or agora() - _listas[chave][0] >= 20:
+        try:
+            r = json.loads(_x3('listar-cortes', canal))
+            for c in r['cortes']:
+                c['tem_video'] = bool(video_ok(c['arquivo']))
+        except (live.ErroLive, OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+            r = {}
+        _listas[chave] = (agora(), r)
+    return _listas[chave][1]
+
+
 def avisar_live(m, vid, cortes=None, transcricao=''):
     """O publicador usa a transcrição para dar título, descrição e capa à live, e a lista de lives alimenta o catálogo."""
     _x3('registrar-live', m['entrada']['canal'], vid, '--titulo', m.get('_titulo') or '', '--data', m.get('_data') or '',

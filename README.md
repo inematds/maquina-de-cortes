@@ -39,7 +39,7 @@ Este kit serve para você transformar cada live em cortes prontos, escolhendo o 
 
 **As peças principais**
 
-- **[Painel no seu computador](painel/index.html)**: números, vídeos e os botões de escolher, descartar e liberar.
+- **[Painel no seu computador](painel/index.html)**: números, a lista de cortes por live com links e o que já foi publicado, os vídeos, e os botões de escolher, descartar e liberar.
 - **[Corte por assunto](lib/assunto.py)**: separa a live por tema, em vídeos de 2 a 15 minutos.
 - **[Corte viral](lib/viral.py)**: acha os trechos que prendem e monta em pé, com manchete e legenda.
 - **[Escolha do canal](lib/regra.py)**: manda cada corte para um só dos canais que você marcou.
@@ -50,13 +50,13 @@ Este kit serve para você transformar cada live em cortes prontos, escolhendo o 
 - **[Ficha de exemplo](maquinas/_exemplo.yaml)**: o modelo comentado para o canal da live, os canais que recebem e os limites.
 - **[Pedidos prontos da IA](prompts/)**: ensinam a escolher trecho e canal; dá para adaptar.
 - **[Lista de nomes](marca/trocas.json)**: corrige os nomes que a transcrição costuma errar.
-- **[Testes](tests/test_cortes.py)**: 58 conferências, sem usar IA nem publicar nada.
+- **[Testes](tests/test_cortes.py)**: 61 conferências, sem usar IA nem publicar nada.
 
 ---
 
 ## Instalação técnica
 
-Precisa de Linux, Python 3 com `pyyaml`, `opencv` e `pillow`, `ffmpeg`, `yt-dlp`, uma assinatura (Claude ou Codex) e três projetos ao lado, em `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcrição), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (montagem vertical) e [yt-pub-x3](https://github.com/inematds/yt-pub-x3) 0.24.12 ou mais novo (fila e publicação).
+Precisa de Linux, Python 3 com `pyyaml`, `opencv` e `pillow`, `ffmpeg`, `yt-dlp`, uma assinatura (Claude ou Codex) e três projetos ao lado, em `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcrição), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (montagem vertical) e [yt-pub-x3](https://github.com/inematds/yt-pub-x3) 0.25.12 ou mais novo (fila e publicação).
 
 ```bash
 git clone https://github.com/inematds/maquina-de-cortes ~/projetos/maquina-de-cortes && cd ~/projetos/maquina-de-cortes
@@ -187,4 +187,4 @@ Testes: `python3 -m unittest tests.test_cortes` (sem IA, rede, GPU nem publicaç
 
 ## Versão
 
-0.3.2.
+0.4.2.

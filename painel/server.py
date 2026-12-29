@@ -49,19 +49,22 @@ def liberar(ident):
 def numeros(con, m, sit):
     """O topo do painel: o que já foi feito, o que tem agora e o que já está publicado."""
     lives = dict(con.execute("SELECT status,COUNT(*) FROM lives WHERE maquina=? GROUP BY 1", (m['id'],)).fetchall())
+    # O clique em Liberar marca as lives do ensaio como 'anterior'; elas foram cortadas aqui do mesmo jeito.
+    cortadas = con.execute("""SELECT COUNT(*) FROM (SELECT video_id FROM lives WHERE maquina=? AND status IN ('cortada','sem_cortes')
+        UNION SELECT video_id FROM cortes WHERE maquina=? AND status!='substituido')""", (m['id'], m['id'])).fetchone()[0]
     cortes = dict(con.execute("""SELECT CASE WHEN EXISTS (SELECT 1 FROM entregas WHERE corte_id=cortes.id AND status='entregue') THEN 'entregue' ELSE status END, COUNT(*)
         FROM cortes WHERE maquina=? AND status!='substituido' GROUP BY 1""", (m['id'],)).fetchall())
     yt = [i.get('youtube', {}).get('status') for i in (sit.get('itens') or {}).values()]
-    return {'lives_cortadas': lives.get('cortada', 0) + lives.get('sem_cortes', 0), 'lives_esperando': lives.get('pendente', 0) + lives.get('cortando', 0), 'lives_erro': lives.get('erro', 0),
+    return {'lives_cortadas': cortadas, 'lives_esperando': lives.get('pendente', 0) + lives.get('cortando', 0), 'lives_erro': lives.get('erro', 0),
             'cortes_feitos': sum(cortes.values()), 'prontos': cortes.get('pronto', 0), 'descartados': cortes.get('descartado', 0), 'reprovados': cortes.get('reprovado', 0),
-            'entregues': cortes.get('entregue', 0), 'publicados': yt.count('feito') if sit else None, 'x3': sit.get('canal')}
+            'entregues': cortes.get('entregue', 0), 'publicados': yt.count('feito') if sit else None, 'na_fila': sum(yt.count(s) for s in ('aguardando', 'enviando', 'pausado')) if sit else None, 'x3': sit.get('canal')}
 
 
 def estado(con):
     out = []
     for i, m in config.carregar().items():
         cortes, sit = [], entrega.situacao(con, m)
-        for c in con.execute("SELECT * FROM cortes WHERE maquina=? AND status!='substituido' ORDER BY video_id DESC, nota IS NULL, nota DESC, id LIMIT 400", (i,)):
+        for c in con.execute("SELECT * FROM cortes WHERE maquina=? AND status!='substituido' ORDER BY video_id DESC, nota IS NULL, nota DESC, id LIMIT 2000", (i,)):
             comb = json.loads(c['combina'] or '[]')
             cortes.append({**{k: c[k] for k in ('id', 'video_id', 'tipo', 'ini', 'fim', 'titulo', 'descricao', 'nota', 'motivo', 'status')},
                            'notas': json.loads(c['notas']), 'combina': comb, 'espera': regra.espera_assunto(m['saida'], m['entrada']['canal'], c['combina']),
@@ -70,6 +73,14 @@ def estado(con):
         lives = [dict(l) for l in con.execute("SELECT video_id,titulo,data_live,status,erro FROM lives WHERE maquina=? AND status!='anterior' ORDER BY em DESC LIMIT 30", (i,))]
         out.append({**m, 'numeros': numeros(con, m, sit), 'liberada': liberacao.quando(i), 'x3_corta': _x3_corta(m), 'redes': _redes(m), 'frase': regra.explica(m['saida'], m['entrada']['canal']), 'cortes': cortes, 'lives': lives, 'a_entregar': len(entrega.plano(con, m))})
     return {'versao': VERSION, 'agora': db.agora(), 'maquinas': out}
+
+
+def lista(con, m):
+    """Os cortes que o publicador já tinha, para a lista. O caminho do arquivo não sai daqui: o vídeo é pedido pelo número."""
+    r = entrega.do_publicador(m)
+    nomes = {l['video_id']: {'titulo': l['titulo'], 'data': l['data_live']} for l in con.execute("SELECT video_id,titulo,data_live FROM lives WHERE maquina=? AND titulo!=''", (m['id'],))}
+    lives = {v: {'titulo': l['titulo'] if len(l['titulo']) > 8 else nomes.get(v, {}).get('titulo', ''), 'data': l['data']} for v, l in r.get('lives', {}).items()}
+    return {'respondeu': bool(r), 'cortes': [{k: v for k, v in c.items() if k != 'arquivo'} for c in r.get('cortes', [])], 'lives': {**nomes, **lives}}
 
 
 class Painel(BaseHTTPRequestHandler):
@@ -127,6 +138,14 @@ class Painel(BaseHTTPRequestHandler):
         try:
             if self.path == '/api/estado':
                 return self._json(200, estado(con))
+            p = re.fullmatch(r'/api/publicador/([a-z0-9-]+)(?:/(\d{1,9}))?', self.path)
+            if p:
+                m = config.carregar().get(p[1])
+                if m and not p[2]:
+                    return self._json(200, lista(con, m))
+                c = next((c for c in entrega.do_publicador(m).get('cortes', []) if c['item'] == int(p[2])), None) if m else None     # só arquivo que está na lista dele
+                v = entrega.video_ok(c['arquivo']) if c else ''
+                return self._arquivo(v) if v else self._json(404, {'erro': 'não achei'})
             m = re.fullmatch(r'/api/video/(\d{1,9})', self.path)
             if m:
                 r = con.execute('SELECT arquivo FROM cortes WHERE id=?', (int(m[1]),)).fetchone()     # o caminho vem só do banco

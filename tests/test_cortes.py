@@ -601,13 +601,44 @@ class Painel(Base):
         for i, ref in ((a, '11'), (b, '12')):
             self.con.execute("INSERT INTO entregas(corte_id,canal,status,ref) VALUES(?,'o','entregue',?)", (i, ref))
         n = json.loads(self.pede('/api/estado')[1])['maquinas'][0]['numeros']
-        self.assertEqual((n['cortes_feitos'], n['prontos'], n['entregues'], n['publicados']), (4, 1, 2, None))      # publicador fora do ar: não inventa
+        self.assertEqual((n['cortes_feitos'], n['prontos'], n['entregues'], n['publicados'], n['na_fila']), (4, 1, 2, None, None))      # publicador fora do ar: não inventa
         resp = {'itens': {'11': {'youtube': {'status': 'feito', 'url': 'https://youtu.be/x'}}, '12': {'youtube': {'status': 'aguardando'}}}, 'canal': {}}
         entrega._guardado.clear()
         with mock.patch.object(entrega, '_x3', lambda *a: json.dumps(resp)):
             m = json.loads(self.pede('/api/estado')[1])['maquinas'][0]
-        self.assertEqual((m['numeros']['entregues'], m['numeros']['publicados']), (2, 1))
+        self.assertEqual((m['numeros']['entregues'], m['numeros']['publicados'], m['numeros']['na_fila'], m['numeros']['lives_cortadas']), (2, 1, 1, 1))
         self.assertEqual({e['x3']['youtube']['status'] for c in m['cortes'] for e in c['entregas']}, {'feito', 'aguardando'})
+
+    def test_lista_junta_o_que_o_publicador_ja_tinha(self):
+        v = self.t.name + '/x.mp4'
+        with open(v, 'wb') as f:
+            f.write(b'0123456789')
+        resp = {'cortes': [{'item': 5, 'live': 'VIDEO01', 'titulo': 'A', 'arquivo': v, 'vertical': False, 'duracao': 9, 'status': 'feito', 'url': 'https://y/1', 'motivo': '', 'quando': '2026-12-01 06:15:00'},
+                           {'item': 6, 'live': 'VIDEO01', 'titulo': 'B', 'arquivo': '/etc/passwd', 'vertical': False, 'duracao': 9, 'status': 'aguardando', 'url': '', 'motivo': '', 'quando': ''},
+                           {'item': 7, 'live': 'VIDEO01', 'titulo': 'C', 'arquivo': v, 'vertical': True, 'duracao': 9, 'status': 'feito', 'url': 'u', 'motivo': '', 'quando': ''}],
+                'lives': {'VIDEO01': {'titulo': 'INEMA', 'data': '2026-12-01'}}}
+        i = self.corte(1); self.con.execute("INSERT INTO entregas(corte_id,canal,status,ref) VALUES(?,'o','entregue','7')", (i,))
+        self.con.execute("INSERT INTO lives(maquina,video_id,titulo) VALUES('m','VIDEO01','LIVE: tema de verdade')")
+        entrega._listas.clear()
+        with mock.patch.object(entrega, '_x3', lambda *a: json.dumps(resp)):
+            c, b, _ = self.pede('/api/publicador/m')
+            d = json.loads(b)
+            self.assertEqual((c, d['respondeu'], [(x['item'], x['tem_video'], x['url']) for x in d['cortes']]), (200, True, [(5, True, 'https://y/1'), (6, False, ''), (7, True, 'u')]))
+            self.assertEqual(d['lives']['VIDEO01'], {'titulo': 'LIVE: tema de verdade', 'data': '2026-12-01'})
+            self.assertNotIn(b'arquivo', b)
+            self.assertEqual(self.pede('/api/publicador/m/5', cab={'Range': 'bytes=2-4'})[:2], (206, b'234'))
+            os.symlink('/etc/passwd', self.t.name + '/y.mp4'); entrega._listas.clear(); resp['cortes'][2]['arquivo'] = self.t.name + '/y.mp4'      # atalho para o que não é vídeo
+            for r in ('m/6', 'm/7', 'm/99', 'zz', 'zz/5'):
+                self.assertEqual(self.pede('/api/publicador/' + r)[0], 404, r)
+            self.assertEqual(self.pede('/api/publicador/m', cab={'Host': 'mau.com'})[0], 403)
+
+    def test_lista_com_o_publicador_fora_do_ar_ou_antigo(self):
+        def cai(*a):
+            raise live.ErroLive('fora')
+        for f in (cai, lambda *a: 'uso: ...', lambda *a: '[]', lambda *a: '{}'):
+            entrega._listas.clear()
+            with mock.patch.object(entrega, '_x3', f):
+                self.assertEqual(json.loads(self.pede('/api/publicador/m')[1]), {'respondeu': False, 'cortes': [], 'lives': {}})
 
     def test_diz_as_redes_do_canal(self):
         self.x3()

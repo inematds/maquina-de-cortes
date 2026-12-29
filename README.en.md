@@ -39,7 +39,7 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 
 **The main pieces**
 
-- **[Dashboard on your computer](painel/index.html)**: numbers, videos and the buttons to choose, discard and release.
+- **[Dashboard on your computer](painel/index.html)**: numbers, the list of clips per live stream with links and what has already been published, the videos, and the buttons to choose, discard and release.
 - **[Clips by topic](lib/assunto.py)**: splits the stream by theme, into videos of 2 to 15 minutes.
 - **[Viral clips](lib/viral.py)**: finds the segments that hook viewers and builds them in vertical format, with headline and captions.
 - **[Channel choice](lib/regra.py)**: sends each clip to just one of the channels you selected.
@@ -50,13 +50,13 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 - **[Sample config file](maquinas/_exemplo.yaml)**: the commented template for the live stream channel, the receiving channels and the limits.
 - **[Ready-made AI prompts](prompts/)**: teach how to pick segments and channels; you can adapt them.
 - **[Name list](marca/trocas.json)**: fixes the names that transcription tends to get wrong.
-- **[Tests](tests/test_cortes.py)**: 58 checks, without using AI or publishing anything.
+- **[Tests](tests/test_cortes.py)**: 61 checks, without using AI or publishing anything.
 
 ---
 
 ## Technical installation
 
-You need Linux, Python 3 with `pyyaml`, `opencv` and `pillow`, `ffmpeg`, `yt-dlp`, a subscription (Claude or Codex) and three projects alongside it, in `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcription), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.en.md) (vertical editing) and [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.en.md) 0.24.12 or newer (queue and publishing).
+You need Linux, Python 3 with `pyyaml`, `opencv` and `pillow`, `ffmpeg`, `yt-dlp`, a subscription (Claude or Codex) and three projects alongside it, in `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcription), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.en.md) (vertical editing) and [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.en.md) 0.25.12 or newer (queue and publishing).
 
 ```bash
 git clone https://github.com/inematds/maquina-de-cortes ~/projetos/maquina-de-cortes && cd ~/projetos/maquina-de-cortes
@@ -187,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.3.2.
+0.4.2.
