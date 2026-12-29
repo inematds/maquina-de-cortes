@@ -640,6 +640,11 @@ class Painel(Base):
             with mock.patch.object(entrega, '_x3', f):
                 self.assertEqual(json.loads(self.pede('/api/publicador/m')[1]), {'respondeu': False, 'cortes': [], 'lives': {}})
 
+    def test_icone_da_aba(self):
+        self.assertIn(b'rel="icon" type="image/png" href="/api/icone"', self.pede('/')[1])
+        c, b, h = self.pede('/api/icone')
+        self.assertEqual((c, b[:4], h['Content-Type']), (200, b'\x89PNG', 'image/png'))
+
     def test_diz_as_redes_do_canal(self):
         self.x3()
         for ligado, espera in ((True, ['tiktok']), (False, [])):

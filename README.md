@@ -50,7 +50,7 @@ Este kit serve para você transformar cada live em cortes prontos, escolhendo o 
 - **[Ficha de exemplo](maquinas/_exemplo.yaml)**: o modelo comentado para o canal da live, os canais que recebem e os limites.
 - **[Pedidos prontos da IA](prompts/)**: ensinam a escolher trecho e canal; dá para adaptar.
 - **[Lista de nomes](marca/trocas.json)**: corrige os nomes que a transcrição costuma errar.
-- **[Testes](tests/test_cortes.py)**: 61 conferências, sem usar IA nem publicar nada.
+- **[Testes](tests/test_cortes.py)**: 62 conferências, sem usar IA nem publicar nada.
 
 ---
 
@@ -187,4 +187,4 @@ Testes: `python3 -m unittest tests.test_cortes` (sem IA, rede, GPU nem publicaç
 
 ## Versão
 
-0.4.3.
+0.4.4.

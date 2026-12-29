@@ -134,6 +134,8 @@ class Painel(BaseHTTPRequestHandler):
                 b = f.read()
             self._cab(200, 'text/html; charset=utf-8', len(b), **{'Content-Security-Policy': "default-src 'self' 'unsafe-inline'"})
             return self.wfile.write(b)
+        if self.path == '/api/icone':       # sob /api/ para passar também quando o painel é aberto por outro endereço
+            return self._arquivo(os.path.join(os.path.dirname(HTML), 'icone.png'))
         con = db.connect()
         try:
             if self.path == '/api/estado':

@@ -50,7 +50,7 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 - **[Sample config file](maquinas/_exemplo.yaml)**: the commented template for the live stream channel, the receiving channels and the limits.
 - **[Ready-made AI prompts](prompts/)**: teach how to pick segments and channels; you can adapt them.
 - **[Name list](marca/trocas.json)**: fixes the names that transcription tends to get wrong.
-- **[Tests](tests/test_cortes.py)**: 61 checks, without using AI or publishing anything.
+- **[Tests](tests/test_cortes.py)**: 62 checks, without using AI or publishing anything.
 
 ---
 
@@ -187,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.4.3.
+0.4.4.

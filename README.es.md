@@ -50,7 +50,7 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 - **[Ficha de ejemplo](maquinas/_exemplo.yaml)**: el modelo comentado para el canal del directo, los canales que reciben y los límites.
 - **[Instrucciones listas para la IA](prompts/)**: le enseñan a elegir fragmento y canal; se pueden adaptar.
 - **[Lista de nombres](marca/trocas.json)**: corrige los nombres en los que la transcripción suele equivocarse.
-- **[Pruebas](tests/test_cortes.py)**: 61 comprobaciones, sin usar IA ni publicar nada.
+- **[Pruebas](tests/test_cortes.py)**: 62 comprobaciones, sin usar IA ni publicar nada.
 
 ---
 
@@ -187,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci�
 
 ## Versión
 
-0.4.3.
+0.4.4.

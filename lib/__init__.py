@@ -1,2 +1,2 @@
 """Máquina de cortes: corta a live, escolhe o canal e entrega ao publicador."""
-VERSION = "0.4.3"
+VERSION = "0.4.4"
