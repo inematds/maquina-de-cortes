@@ -173,7 +173,7 @@ Las colas son bases de datos: consúltalas y modifícalas desde los paneles, no 
 
 La máquina no hace miniaturas. Las hace yt-pub-x3, justo después de publicar el clip:
 
-- **Por tema (16:9):** la miniatura nace del título y la descripción del clip, en el generador elegido en el panel de modelos (`INEMA_IMAGEM_MOTOR__X3`). Con Agnes, la IA de textos elige un gancho de 2 a 4 palabras y una escena, la imagen se genera sin texto y el gancho se escribe mediante código. Con Codex, el texto ya viene en la imagen.
+- **Por tema (16:9):** la miniatura nace del título y la descripción del clip, en el generador elegido en el panel de modelos (`INEMA_IMAGEM_MOTOR`). Con Agnes, la IA de textos elige un gancho de 2 a 4 palabras y una escena, la imagen se genera sin texto y el gancho se escribe mediante código. Con Codex, el texto ya viene en la imagen.
 - **Viral (9:16):** no lleva miniatura. El titular ya está en la pantalla del vídeo.
 - **Si la miniatura falla,** el vídeo queda publicado sin ella y x3 lo vuelve a intentar en el cambio diario de miniaturas.
 

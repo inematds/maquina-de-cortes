@@ -173,7 +173,7 @@ As filas são bancos de dados: veja e mude pelos painéis, não direto no arquiv
 
 A máquina não faz capa. Quem faz é o yt-pub-x3, logo depois que o corte é publicado:
 
-- **Por assunto (16:9):** a capa nasce do título e da descrição do corte, no gerador escolhido no painel de modelos (`INEMA_IMAGEM_MOTOR__X3`). Com a Agnes, a IA de textos escolhe um gancho de 2 a 4 palavras e uma cena, a arte sai sem texto e o gancho é escrito por código. Com o Codex, o texto já vem na arte.
+- **Por assunto (16:9):** a capa nasce do título e da descrição do corte, no gerador escolhido no painel de modelos (`INEMA_IMAGEM_MOTOR`). Com a Agnes, a IA de textos escolhe um gancho de 2 a 4 palavras e uma cena, a arte sai sem texto e o gancho é escrito por código. Com o Codex, o texto já vem na arte.
 - **Viral (9:16):** não leva capa. A manchete já está na tela do vídeo.
 - **Se a capa falhar,** o vídeo fica no ar sem ela e o x3 tenta de novo na troca diária de capas.
 

@@ -173,7 +173,7 @@ The queues are databases: view and change them through the dashboards, not direc
 
 The machine doesn't make thumbnails. yt-pub-x3 does, right after the clip is published:
 
-- **By topic (16:9):** the thumbnail is created from the clip's title and description, using the generator chosen in the model dashboard (`INEMA_IMAGEM_MOTOR__X3`). With Agnes, the text AI picks a 2- to 4-word hook and a scene, the art comes out without text and the hook is written by code. With Codex, the text already comes in the art.
+- **By topic (16:9):** the thumbnail is created from the clip's title and description, using the generator chosen in the model dashboard (`INEMA_IMAGEM_MOTOR`). With Agnes, the text AI picks a 2- to 4-word hook and a scene, the art comes out without text and the hook is written by code. With Codex, the text already comes in the art.
 - **Viral (9:16):** has no thumbnail. The headline is already on screen in the video.
 - **If the thumbnail fails,** the video stays up without it and x3 tries again during the daily thumbnail swap.
 
