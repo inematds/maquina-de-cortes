@@ -1,4 +1,4 @@
-"""Corte viral bem curto: a IA escolhe pelo gancho; o podcast-em-shorts monta em 9:16 com manchete e legenda palavra por palavra."""
+"""Corte viral bem curto: a IA escolhe pelo gancho; a `montagem/` daqui monta em 9:16 com manchete e legenda palavra por palavra."""
 import json
 import os
 import re
@@ -158,7 +158,7 @@ class NaoMontou(RuntimeError):
 
 
 def _montar(raiz, ep, c):
-    """Um trecho = um episódio do podcast-em-shorts. Devolve o motivo da reprovação, ou ''."""
+    """Um trecho = um episódio da montagem. Devolve o motivo da reprovação, ou ''."""
     pasta = os.path.join(raiz, 'episodios', ep)
     shutil.rmtree(pasta, ignore_errors=True)
     pj = os.path.join(raiz, ep + '-palavras.json')

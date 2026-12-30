@@ -17,7 +17,7 @@ Guia completo, sem nada técnico: **https://inematds.github.io/x4v-maquina-de-co
 Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/x4v-maquina-de-cortes (o README explica tudo, inclusive a instalação). Me explique em linguagem simples o que ele faz e o que não faz. Confira se o meu computador tem o que ele pede e me diga o que falta. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit e os três projetos que ele usa, crie a ficha do meu canal comigo e rode os testes. Depois corte uma live minha só para eu ver, com a entrega desligada, e abra o painel. Nunca clique em Liberar a máquina por mim.
+Leia o repositório https://github.com/inematds/x4v-maquina-de-cortes (o README explica tudo, inclusive a instalação). Me explique em linguagem simples o que ele faz e o que não faz. Confira se o meu computador tem o que ele pede e me diga o que falta. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit e os dois projetos que ele usa, crie a ficha do meu canal comigo e rode os testes. Depois corte uma live minha só para eu ver, com a entrega desligada, e abra o painel. Nunca clique em Liberar a máquina por mim.
 ```
 
 ## O que ela não faz
@@ -41,7 +41,7 @@ Este kit serve para você transformar cada live em cortes prontos, escolhendo o 
 
 - **[Painel no seu computador](painel/index.html)**: números, a lista de cortes por live com links e o que já foi publicado, os vídeos, e os botões de escolher, descartar e liberar.
 - **[Corte por assunto](lib/assunto.py)**: separa a live por tema, em vídeos de 2 a 15 minutos.
-- **[Corte viral](lib/viral.py)**: acha os trechos que prendem e monta em pé, com manchete e legenda.
+- **[Corte viral](lib/viral.py)**: acha os trechos que prendem e monta em pé, com manchete grande e legenda. A [montagem](montagem/) veio do [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (MIT); fontes Anton e Montserrat (OFL).
 - **[Escolha do canal](lib/regra.py)**: manda cada corte para um só dos canais que você marcou.
 - **[Rodada da madrugada](systemd/x4v@.timer)**: procura live nova, corta e entrega aos poucos, depois do seu sim.
 
@@ -50,13 +50,13 @@ Este kit serve para você transformar cada live em cortes prontos, escolhendo o 
 - **[Ficha de exemplo](maquinas/_exemplo.yaml)**: o modelo comentado para o canal da live, os canais que recebem e os limites.
 - **[Pedidos prontos da IA](prompts/)**: ensinam a escolher trecho e canal; dá para adaptar.
 - **[Lista de nomes](marca/trocas.json)**: corrige os nomes que a transcrição costuma errar.
-- **[Testes](tests/test_cortes.py)**: 62 conferências, sem usar IA nem publicar nada.
+- **[Testes](tests/test_cortes.py)**: 67 conferências, sem usar IA nem publicar nada.
 
 ---
 
 ## Instalação técnica
 
-Precisa de Linux, Python 3 com `pyyaml`, `opencv` e `pillow`, `ffmpeg`, `yt-dlp`, uma assinatura (Claude ou Codex) e três projetos ao lado, em `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcrição), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (montagem vertical) e [yt-pub-x3](https://github.com/inematds/yt-pub-x3) 0.25.12 ou mais novo (fila e publicação).
+Precisa de Linux, Python 3 com `pyyaml`, `opencv` e `pillow`, `ffmpeg`, `yt-dlp`, uma assinatura (Claude ou Codex) e dois projetos ao lado, em `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcrição) e [yt-pub-x3](https://github.com/inematds/yt-pub-x3) 0.25.12 ou mais novo (fila e publicação).
 
 ```bash
 git clone https://github.com/inematds/x4v-maquina-de-cortes ~/projetos/x4v-maquina-de-cortes && cd ~/projetos/x4v-maquina-de-cortes
@@ -148,7 +148,7 @@ As filas são bancos de dados: veja e mude pelos painéis, não direto no arquiv
 | 4 | Escolher os trechos, por assunto ou pelo gancho | `prompts/assunto.txt` · `prompts/viral.txt` | 🤖 |
 | 5 | Conferir tamanho, sobreposição e nota mínima | dentro de `cortar` | ⚙️ |
 | 6 | Baixar a live e cortar | `cortes.py cortar <nome> <live>` | ⚙️ |
-| 7 | Só no viral: tempo de cada palavra, montagem 9:16 e checagem de imagem, som e texto | `podcast-em-shorts` | ⚙️ |
+| 7 | Só no viral: tempo de cada palavra, montagem 9:16 e checagem de imagem, som e texto | [`montagem/`](montagem/) | ⚙️ |
 | 8 | Dizer em que canais cada corte combina | `prompts/canal.txt` | 🤖 |
 | 9 | Ver os números, os cortes e para onde iriam | `cortes.py painel` · `cortes.py plano <nome>` | 🧠 |
 | 10 | Olhar os cortes, descartar o que não serve e soltar a máquina | botão **Liberar a máquina** no painel | 🧠 |
@@ -187,4 +187,4 @@ Testes: `python3 -m unittest tests.test_cortes` (sem IA, rede, GPU nem publicaç
 
 ## Versão
 
-0.4.5.
+0.5.5.

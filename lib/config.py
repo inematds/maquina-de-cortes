@@ -31,7 +31,7 @@ def x3():
 
 
 def pes():
-    return _p('CORTES_PES', os.path.join(PROJETOS, 'podcast-em-shorts'))
+    return _p('CORTES_PES', os.path.join(RAIZ, 'montagem'))
 
 
 def inemavox():

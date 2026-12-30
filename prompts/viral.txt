@@ -19,7 +19,7 @@ Notas de 0 a 100, com rigor (70 já é bom; 90 é raro):
 - interesse: muita gente liga para este assunto hoje?
 
 Textos, em português do Brasil, só com o que a fala entrega (sem inventar número, nome nem promessa):
-- tela: a manchete escrita no vídeo nos 3 primeiros segundos. De 3 a 7 palavras, até 38 caracteres, clara para quem está sem som. Nunca enigmática.
+- tela: a manchete escrita no vídeo nos 4 primeiros segundos. De 3 a 7 palavras, até 38 caracteres, clara para quem está sem som. Nunca enigmática.
 - titulo: título do Short, até 70 caracteres.
 - descricao: 1 ou 2 frases.
 - tags: 3 a 5.

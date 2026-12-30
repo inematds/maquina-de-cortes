@@ -17,7 +17,7 @@ Complete guide, with nothing technical: **https://inematds.github.io/x4v-maquina
 Open Claude Code or Codex in a folder of yours and paste:
 
 ```text
-Read the repository https://github.com/inematds/x4v-maquina-de-cortes (the README explains everything, including installation). Explain to me in plain language what it does and what it doesn't do. Check whether my computer has what it requires and tell me what's missing. Don't install or change anything before I say yes. Once I say yes: download the kit and the three projects it uses, create my channel's config file with me and run the tests. Then clip one of my live streams just so I can see it, with delivery turned off, and open the dashboard. Never click Liberar a máquina (Start the machine) for me.
+Read the repository https://github.com/inematds/x4v-maquina-de-cortes (the README explains everything, including installation). Explain to me in plain language what it does and what it doesn't do. Check whether my computer has what it requires and tell me what's missing. Don't install or change anything before I say yes. Once I say yes: download the kit and the two projects it uses, create my channel's config file with me and run the tests. Then clip one of my live streams just so I can see it, with delivery turned off, and open the dashboard. Never click Liberar a máquina (Start the machine) for me.
 ```
 
 ## What it doesn't do
@@ -41,7 +41,7 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 
 - **[Dashboard on your computer](painel/index.html)**: numbers, the list of clips per live stream with links and what has already been published, the videos, and the buttons to choose, discard and release.
 - **[Clips by topic](lib/assunto.py)**: splits the stream by theme, into videos of 2 to 15 minutes.
-- **[Viral clips](lib/viral.py)**: finds the segments that hook viewers and builds them in vertical format, with headline and captions.
+- **[Viral clips](lib/viral.py)**: finds the segments that hook viewers and builds them in vertical format, with headline and captions. The [editing code](montagem/) came from [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (MIT); Anton and Montserrat fonts (OFL).
 - **[Channel choice](lib/regra.py)**: sends each clip to just one of the channels you selected.
 - **[Overnight run](systemd/x4v@.timer)**: looks for a new stream, clips it and delivers gradually, after you say yes.
 
@@ -50,13 +50,13 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 - **[Sample config file](maquinas/_exemplo.yaml)**: the commented template for the live stream channel, the receiving channels and the limits.
 - **[Ready-made AI prompts](prompts/)**: teach how to pick segments and channels; you can adapt them.
 - **[Name list](marca/trocas.json)**: fixes the names that transcription tends to get wrong.
-- **[Tests](tests/test_cortes.py)**: 62 checks, without using AI or publishing anything.
+- **[Tests](tests/test_cortes.py)**: 67 checks, without using AI or publishing anything.
 
 ---
 
 ## Technical installation
 
-You need Linux, Python 3 with `pyyaml`, `opencv` and `pillow`, `ffmpeg`, `yt-dlp`, a subscription (Claude or Codex) and three projects alongside it, in `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcription), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.en.md) (vertical editing) and [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.en.md) 0.25.12 or newer (queue and publishing).
+You need Linux, Python 3 with `pyyaml`, `opencv` and `pillow`, `ffmpeg`, `yt-dlp`, a subscription (Claude or Codex) and two projects alongside it, in `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcription) and [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.en.md) 0.25.12 or newer (queue and publishing).
 
 ```bash
 git clone https://github.com/inematds/x4v-maquina-de-cortes ~/projetos/x4v-maquina-de-cortes && cd ~/projetos/x4v-maquina-de-cortes
@@ -148,7 +148,7 @@ The queues are databases: view and change them through the dashboards, not direc
 | 4 | Pick the segments, by topic or by hook | `prompts/assunto.txt` · `prompts/viral.txt` | 🤖 |
 | 5 | Check length, overlap and minimum score | inside `cortar` | ⚙️ |
 | 6 | Download the stream and clip it | `cortes.py cortar <nome> <live>` | ⚙️ |
-| 7 | Viral only: timing of each word, 9:16 editing and a check of picture, sound and text | `podcast-em-shorts` | ⚙️ |
+| 7 | Viral only: timing of each word, 9:16 editing and a check of picture, sound and text | [`montagem/`](montagem/) | ⚙️ |
 | 8 | Say which channels each clip fits | `prompts/canal.txt` | 🤖 |
 | 9 | See the numbers, the clips and where they would go | `cortes.py painel` · `cortes.py plano <nome>` | 🧠 |
 | 10 | Review the clips, discard what doesn't work and let the machine go | **Liberar a máquina** (Start the machine) button in the dashboard | 🧠 |
@@ -187,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.4.5.
+0.5.5.

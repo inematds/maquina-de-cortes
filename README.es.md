@@ -17,7 +17,7 @@ Guía completa, sin nada técnico: **https://inematds.github.io/x4v-maquina-de-c
 Abre Claude Code o Codex en una carpeta tuya y pega:
 
 ```text
-Lee el repositorio https://github.com/inematds/x4v-maquina-de-cortes (el README lo explica todo, incluida la instalación). Explícame en lenguaje sencillo qué hace y qué no hace. Comprueba si mi ordenador tiene lo que pide y dime qué falta. No instales ni cambies nada antes de que te diga que sí. Cuando te diga que sí: descarga el kit y los tres proyectos que usa, crea conmigo la ficha de mi canal y ejecuta las pruebas. Después corta un directo mío solo para que yo lo vea, con la entrega desactivada, y abre el panel. Nunca hagas clic en Liberar a máquina (Poner en marcha la máquina) por mí.
+Lee el repositorio https://github.com/inematds/x4v-maquina-de-cortes (el README lo explica todo, incluida la instalación). Explícame en lenguaje sencillo qué hace y qué no hace. Comprueba si mi ordenador tiene lo que pide y dime qué falta. No instales ni cambies nada antes de que te diga que sí. Cuando te diga que sí: descarga el kit y los dos proyectos que usa, crea conmigo la ficha de mi canal y ejecuta las pruebas. Después corta un directo mío solo para que yo lo vea, con la entrega desactivada, y abre el panel. Nunca hagas clic en Liberar a máquina (Poner en marcha la máquina) por mí.
 ```
 
 ## Lo que no hace
@@ -41,7 +41,7 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 
 - **[Panel en tu ordenador](painel/index.html)**: números, la lista de cortes por directo con enlaces y lo que ya se ha publicado, los vídeos, y los botones para elegir, descartar y liberar.
 - **[Corte por tema](lib/assunto.py)**: separa el directo por temas, en vídeos de 2 a 15 minutos.
-- **[Corte viral](lib/viral.py)**: encuentra los fragmentos que enganchan y los monta en vertical, con titular y subtítulos.
+- **[Corte viral](lib/viral.py)**: encuentra los fragmentos que enganchan y los monta en vertical, con titular grande y subtítulos. El [montaje](montagem/) viene de [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts) (MIT); fuentes Anton y Montserrat (OFL).
 - **[Elección del canal](lib/regra.py)**: envía cada clip a uno solo de los canales que has marcado.
 - **[Ronda de madrugada](systemd/x4v@.timer)**: busca directos nuevos, corta y entrega poco a poco, después de tu visto bueno.
 
@@ -50,13 +50,13 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 - **[Ficha de ejemplo](maquinas/_exemplo.yaml)**: el modelo comentado para el canal del directo, los canales que reciben y los límites.
 - **[Instrucciones listas para la IA](prompts/)**: le enseñan a elegir fragmento y canal; se pueden adaptar.
 - **[Lista de nombres](marca/trocas.json)**: corrige los nombres en los que la transcripción suele equivocarse.
-- **[Pruebas](tests/test_cortes.py)**: 62 comprobaciones, sin usar IA ni publicar nada.
+- **[Pruebas](tests/test_cortes.py)**: 67 comprobaciones, sin usar IA ni publicar nada.
 
 ---
 
 ## Instalación técnica
 
-Necesitas Linux, Python 3 con `pyyaml`, `opencv` y `pillow`, `ffmpeg`, `yt-dlp`, una suscripción (Claude o Codex) y tres proyectos al lado, en `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcripción), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.es.md) (montaje vertical) y [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.es.md) 0.25.12 o más reciente (cola y publicación).
+Necesitas Linux, Python 3 con `pyyaml`, `opencv` y `pillow`, `ffmpeg`, `yt-dlp`, una suscripción (Claude o Codex) y dos proyectos al lado, en `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcripción) y [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.es.md) 0.25.12 o más reciente (cola y publicación).
 
 ```bash
 git clone https://github.com/inematds/x4v-maquina-de-cortes ~/projetos/x4v-maquina-de-cortes && cd ~/projetos/x4v-maquina-de-cortes
@@ -148,7 +148,7 @@ Las colas son bases de datos: consúltalas y modifícalas desde los paneles, no 
 | 4 | Elegir los fragmentos, por tema o por el gancho | `prompts/assunto.txt` · `prompts/viral.txt` | 🤖 |
 | 5 | Revisar duración, solapamiento y puntuación mínima | dentro de `cortar` | ⚙️ |
 | 6 | Descargar el directo y cortar | `cortes.py cortar <nome> <live>` | ⚙️ |
-| 7 | Solo en el viral: tiempo de cada palabra, montaje 9:16 y revisión de imagen, sonido y texto | `podcast-em-shorts` | ⚙️ |
+| 7 | Solo en el viral: tiempo de cada palabra, montaje 9:16 y revisión de imagen, sonido y texto | [`montagem/`](montagem/) | ⚙️ |
 | 8 | Indicar con qué canales encaja cada clip | `prompts/canal.txt` | 🤖 |
 | 9 | Ver los números, los clips y adónde irían | `cortes.py painel` · `cortes.py plano <nome>` | 🧠 |
 | 10 | Mirar los clips, descartar lo que no sirva y poner en marcha la máquina | botón **Liberar a máquina** (Poner en marcha la máquina) en el panel | 🧠 |
@@ -187,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci�
 
 ## Versión
 
-0.4.5.
+0.5.5.

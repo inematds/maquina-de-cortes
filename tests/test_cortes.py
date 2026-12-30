@@ -1,6 +1,7 @@
 """Sem IA, sem rede, sem GPU e sem publicar: tudo isso é trocado por dublê."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -679,6 +680,93 @@ class Painel(Base):
         self.assertEqual((c, b, h['Content-Range']), (206, b'234', 'bytes 2-4/10'))
         self.assertEqual(self.pede(f'/api/video/{i}')[1], b'0123456789')
         self.assertEqual(self.pede(f'/api/video/{i}', cab={'Range': 'bytes=50-'})[0], 416)
+
+
+class Montagem(unittest.TestCase):
+    """Nei, 29/12/2026: "a machete do corte ficou pequna. letra de manchete de magazine e nao deve ser amarela"."""
+    pes = os.path.join(config.RAIZ, 'montagem')
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, cls.pes)
+        cls.addClassCleanup(sys.path.remove, cls.pes)
+        with open(cls.pes + '/marca/marca.json', encoding='utf-8') as f:
+            cls.m = json.load(f)
+
+    def test_a_montagem_e_a_daqui(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop('CORTES_PES', None)
+            self.assertEqual(config.pes(), self.pes)
+        for f in ('pes.py', 'LICENSE', 'marca/fontes/OFL-Anton.txt', self.m['manchete']['fonte']):
+            self.assertTrue(os.path.exists(os.path.join(self.pes, f)), f)
+
+    def test_manchete_no_video_e_branca_grande_e_sai_em_quatro_segundos(self):
+        import cv2
+        from pathlib import Path
+        from types import SimpleNamespace
+        from pes import render
+        d = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, d)
+        ep = d / 'episodios/e'; os.makedirs(ep / 'raw'); os.makedirs(ep / 'work')
+        shutil.copytree(self.pes + '/marca', d / 'marca')
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=0x203050:s=640x360:r=30:d=6', '-f', 'lavfi', '-i', 'sine=d=6', '-c:v', 'libx264',
+                        '-preset', 'ultrafast', '-shortest', ep / 'raw/video.mp4'], check=True)
+        (ep / 'ep.json').write_text('{}')
+        (ep / 'work/palavras.json').write_text(json.dumps([{'i': i, 'w': f'fala{i}.', 's': i, 'e': i + .8} for i in range(6)]))
+        c = {'id': 's1', 'ini': 0, 'fim': 5, 's': 0, 'e': 5.8, 'titulo': 'Robô custa pouco'}
+        with mock.patch('builtins.print'):
+            render.renderizar(SimpleNamespace(raiz=str(d), ep='e'), c, {'modo': 'tela', 'tela': [0, 0, 640, 360], 'rosto_medio': None, 'largura': 640, 'altura': 360})
+        x, y, w, h = json.loads((ep / 'clips/s1.legendas.json').read_text())['titulo']['caixa']
+        v, brancos = cv2.VideoCapture(str(ep / 'clips/s1.mp4')), []
+        self.addCleanup(v.release)
+        for t in (1, 3.9, 4.1):
+            v.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+            q = v.read()[1][y:y + h, x:x + w].astype(int)
+            brancos.append(float((q.min(axis=2) > 225).mean()))
+            self.assertLess(float(((q[..., 2] > 200) & (q[..., 0] < 90)).mean()), .001, 'tem amarelo na manchete')
+        self.assertGreater(min(brancos[:2]), .25)
+        self.assertLess(brancos[2], .001)
+        self.assertGreater(h, 200)
+
+    def test_a_letra_cabe_no_quadro_e_so_encolhe_se_precisar(self):
+        from pathlib import Path
+        from pes import manchete
+        r = [next(manchete.opcoes(t, self.m, Path(self.pes))) for t in ('Robô custa pouco', 'Entrou na faculdade agora? Pense em 2030', 'Microempreendedorismo tem futuro', 'W' * 30 + ' dá sim')]
+        self.assertTrue(r[0]['tamanho'] > r[1]['tamanho'] >= 96 > r[2]['tamanho'] > r[3]['tamanho'], [x['tamanho'] for x in r])
+        for a in r:
+            x, y, w, h = a['caixa']
+            self.assertTrue(x >= 1080 * .06 and x + w <= 1080 * .94 and y >= 1920 * .1 and y + h <= 1920 * .4 and len(a['linhas']) <= 2)
+
+    def test_manchete_foge_do_rosto_e_aceita_webcam_estreita(self):
+        from pathlib import Path
+        from pes import render
+        from pes.util import cruzam
+        c, raiz = {'titulo': 'Robô custa pouco'}, Path(self.pes)
+        lay = {'modo': 'tela', 'tela': [0, 0, 608, 1080], 'rosto_medio': [250, 420, 110, 140], 'largura': 608, 'altura': 1080}
+        r = render.com_manchete(lay, c, self.m, raiz)['manchete']
+        self.assertFalse(cruzam(r['caixa'], render.proteger_cabeca(render.rosto_na_tela(lay), 1920 * .04)))
+        sem_rosto = render.com_manchete(dict(lay, rosto_medio=None), c, self.m, raiz)['manchete']
+        self.assertGreater(sem_rosto['tamanho'], r['tamanho'])      # encolheu por causa do rosto
+        estreita = {'modo': 'tela+camera', 'camera': [400, 100, 240, 260], 'tela': [0, 0, 400, 360], 'rosto_medio': [490, 185, 60, 85], 'largura': 640, 'altura': 360}
+        self.assertGreaterEqual(render.com_manchete(estreita, c, self.m, raiz)['manchete']['rosto'], self.m['manchete']['rosto_min'])
+
+    def test_a_tira_da_tela_ao_lado_da_webcam_sai(self):
+        import cv2
+        import numpy as np
+        from pes.enquadramento import so_a_webcam
+        rng, d = np.random.default_rng(1), tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        def video(nome, borda):
+            v = cv2.VideoWriter(os.path.join(d, nome), cv2.VideoWriter_fourcc(*'MJPG'), 10, (640, 360))
+            for _ in range(30):
+                q = np.full((360, 640, 3), 40, np.uint8)
+                q[100:, borda:] = 90
+                v.write(cv2.add(q, rng.integers(0, 4, q.shape, np.uint8)))
+            v.release()
+            return os.path.join(d, nome)
+        lay = {'camera': [300, 100, 340, 260], 'rosto_medio': [470, 180, 60, 80]}
+        x = so_a_webcam(video('a.avi', 340), lay, {'s': 0, 'e': 3})['camera'][0]
+        self.assertTrue(340 <= x <= 344, x)
+        self.assertEqual(so_a_webcam(video('b.avi', 200), lay, {'s': 0, 'e': 3})['camera'], lay['camera'])      # sem borda, fica a estimativa
 
 
 if __name__ == '__main__':
