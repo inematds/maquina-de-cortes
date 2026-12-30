@@ -1,6 +1,6 @@
-# Máquina de Cortes
+# x4v: Máquina de Cortes
 
-[![Máquina de Cortes: tu directo se convierte en clips listos](guia/assets/banner-es.jpg)](https://inematds.github.io/maquina-de-cortes/guia/es/)
+[![Máquina de Cortes: tu directo se convierte en clips listos](guia/assets/banner-es.jpg)](https://inematds.github.io/x4v-maquina-de-cortes/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,14 +10,14 @@ La Máquina de Cortes (apodo: x4v) es un kit gratuito para quien hace directos e
 
 ## 📖 Guía de uso
 
-Guía completa, sin nada técnico: **https://inematds.github.io/maquina-de-cortes/guia/es/**
+Guía completa, sin nada técnico: **https://inematds.github.io/x4v-maquina-de-cortes/guia/es/**
 
 ## Pídeselo a tu IA
 
 Abre Claude Code o Codex en una carpeta tuya y pega:
 
 ```text
-Lee el repositorio https://github.com/inematds/maquina-de-cortes (el README lo explica todo, incluida la instalación). Explícame en lenguaje sencillo qué hace y qué no hace. Comprueba si mi ordenador tiene lo que pide y dime qué falta. No instales ni cambies nada antes de que te diga que sí. Cuando te diga que sí: descarga el kit y los tres proyectos que usa, crea conmigo la ficha de mi canal y ejecuta las pruebas. Después corta un directo mío solo para que yo lo vea, con la entrega desactivada, y abre el panel. Nunca hagas clic en Liberar a máquina (Poner en marcha la máquina) por mí.
+Lee el repositorio https://github.com/inematds/x4v-maquina-de-cortes (el README lo explica todo, incluida la instalación). Explícame en lenguaje sencillo qué hace y qué no hace. Comprueba si mi ordenador tiene lo que pide y dime qué falta. No instales ni cambies nada antes de que te diga que sí. Cuando te diga que sí: descarga el kit y los tres proyectos que usa, crea conmigo la ficha de mi canal y ejecuta las pruebas. Después corta un directo mío solo para que yo lo vea, con la entrega desactivada, y abre el panel. Nunca hagas clic en Liberar a máquina (Poner en marcha la máquina) por mí.
 ```
 
 ## Lo que no hace
@@ -43,7 +43,7 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 - **[Corte por tema](lib/assunto.py)**: separa el directo por temas, en vídeos de 2 a 15 minutos.
 - **[Corte viral](lib/viral.py)**: encuentra los fragmentos que enganchan y los monta en vertical, con titular y subtítulos.
 - **[Elección del canal](lib/regra.py)**: envía cada clip a uno solo de los canales que has marcado.
-- **[Ronda de madrugada](systemd/maquina-de-cortes@.timer)**: busca directos nuevos, corta y entrega poco a poco, después de tu visto bueno.
+- **[Ronda de madrugada](systemd/x4v@.timer)**: busca directos nuevos, corta y entrega poco a poco, después de tu visto bueno.
 
 **Lo que viene incluido**
 
@@ -59,7 +59,7 @@ Este kit sirve para que conviertas cada directo en clips listos, eligiendo qué 
 Necesitas Linux, Python 3 con `pyyaml`, `opencv` y `pillow`, `ffmpeg`, `yt-dlp`, una suscripción (Claude o Codex) y tres proyectos al lado, en `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcripción), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.es.md) (montaje vertical) y [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.es.md) 0.25.12 o más reciente (cola y publicación).
 
 ```bash
-git clone https://github.com/inematds/maquina-de-cortes ~/projetos/maquina-de-cortes && cd ~/projetos/maquina-de-cortes
+git clone https://github.com/inematds/x4v-maquina-de-cortes ~/projetos/x4v-maquina-de-cortes && cd ~/projetos/x4v-maquina-de-cortes
 cp maquinas/_exemplo.yaml maquinas/minhalive.yaml   # canal del directo, carpeta y canales que pueden recibir
 ./cortes.py cortar minhalive CODIGO_DO_VIDEO --tipo viral --ia melhor   # con "entregar: false": solo para ver
 ./cortes.py painel                                  # http://localhost:8241
@@ -68,8 +68,8 @@ cp maquinas/_exemplo.yaml maquinas/minhalive.yaml   # canal del directo, carpeta
 ¿Te ha gustado lo que has visto? Pon `entregar: true` en la ficha, instala el panel y el timer, y haz clic en **Liberar a máquina** (Poner en marcha la máquina):
 
 ```bash
-cp systemd/maquina-de-cortes* ~/.config/systemd/user/ && systemctl --user daemon-reload
-systemctl --user enable --now maquina-de-cortes-painel.service maquina-de-cortes@minhalive.timer
+cp systemd/x4v* ~/.config/systemd/user/ && systemctl --user daemon-reload
+systemctl --user enable --now x4v-painel.service x4v@minhalive.timer
 ```
 
 **Modelos de IA.** Cada etapa usa un nivel del archivo `~/.config/inema/modelos.env`. Créalo con los modelos de tu suscripción:
@@ -117,9 +117,9 @@ Son dos sitios: la ficha de la máquina manda en el corte; la ficha del canal en
 
 La ficha se lee en cada ronda: no hace falta reiniciar nada. Lo que se haya elegido en el panel tiene prioridad sobre la ficha.
 
-**Otro canal de origen:** copia el ejemplo a `maquinas/<nome>.yaml`, ejecuta `./cortes.py comecar <nome>` y activa el timer con `systemctl --user enable --now maquina-de-cortes@<nome>.timer`.
+**Otro canal de origen:** copia el ejemplo a `maquinas/<nome>.yaml`, ejecuta `./cortes.py comecar <nome>` y activa el timer con `systemctl --user enable --now x4v@<nome>.timer`.
 
-**Horario de la ronda:** `systemd/maquina-de-cortes@.timer`, copiado a `~/.config/systemd/user/`. Después de cambiarlo, ejecuta `systemctl --user daemon-reload` y reinicia el timer.
+**Horario de la ronda:** `systemd/x4v@.timer`, copiado a `~/.config/systemd/user/`. Después de cambiarlo, ejecuta `systemctl --user daemon-reload` y reinicia el timer.
 
 **Horarios de publicación, redes y miniaturas:** `canais/<canal>.yaml` de yt-pub-x3. Los horarios también se cambian en su panel, en el puerto 8090.
 
@@ -187,4 +187,4 @@ Pruebas: `python3 -m unittest tests.test_cortes` (sin IA, red, GPU ni publicaci�
 
 ## Versión
 
-0.4.4.
+0.4.5.

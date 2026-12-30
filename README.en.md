@@ -1,6 +1,6 @@
-# Máquina de Cortes
+# x4v: Máquina de Cortes
 
-[![Máquina de Cortes: your live stream turns into ready-made clips](guia/assets/banner-en.jpg)](https://inematds.github.io/maquina-de-cortes/guia/en/)
+[![Máquina de Cortes: your live stream turns into ready-made clips](guia/assets/banner-en.jpg)](https://inematds.github.io/x4v-maquina-de-cortes/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,14 +10,14 @@ Máquina de Cortes (nickname: x4v) is a free kit for people who live stream on Y
 
 ## 📖 User guide
 
-Complete guide, with nothing technical: **https://inematds.github.io/maquina-de-cortes/guia/en/**
+Complete guide, with nothing technical: **https://inematds.github.io/x4v-maquina-de-cortes/guia/en/**
 
 ## Ask your AI
 
 Open Claude Code or Codex in a folder of yours and paste:
 
 ```text
-Read the repository https://github.com/inematds/maquina-de-cortes (the README explains everything, including installation). Explain to me in plain language what it does and what it doesn't do. Check whether my computer has what it requires and tell me what's missing. Don't install or change anything before I say yes. Once I say yes: download the kit and the three projects it uses, create my channel's config file with me and run the tests. Then clip one of my live streams just so I can see it, with delivery turned off, and open the dashboard. Never click Liberar a máquina (Start the machine) for me.
+Read the repository https://github.com/inematds/x4v-maquina-de-cortes (the README explains everything, including installation). Explain to me in plain language what it does and what it doesn't do. Check whether my computer has what it requires and tell me what's missing. Don't install or change anything before I say yes. Once I say yes: download the kit and the three projects it uses, create my channel's config file with me and run the tests. Then clip one of my live streams just so I can see it, with delivery turned off, and open the dashboard. Never click Liberar a máquina (Start the machine) for me.
 ```
 
 ## What it doesn't do
@@ -43,7 +43,7 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 - **[Clips by topic](lib/assunto.py)**: splits the stream by theme, into videos of 2 to 15 minutes.
 - **[Viral clips](lib/viral.py)**: finds the segments that hook viewers and builds them in vertical format, with headline and captions.
 - **[Channel choice](lib/regra.py)**: sends each clip to just one of the channels you selected.
-- **[Overnight run](systemd/maquina-de-cortes@.timer)**: looks for a new stream, clips it and delivers gradually, after you say yes.
+- **[Overnight run](systemd/x4v@.timer)**: looks for a new stream, clips it and delivers gradually, after you say yes.
 
 **What else is included**
 
@@ -59,7 +59,7 @@ This kit helps you turn each live stream into ready-made clips, choosing what go
 You need Linux, Python 3 with `pyyaml`, `opencv` and `pillow`, `ffmpeg`, `yt-dlp`, a subscription (Claude or Codex) and three projects alongside it, in `~/projetos/`: [inemavox](https://github.com/inematds/inemavox) (transcription), [podcast-em-shorts](https://github.com/inematds/podcast-em-shorts/blob/main/README.en.md) (vertical editing) and [yt-pub-x3](https://github.com/inematds/yt-pub-x3/blob/main/README.en.md) 0.25.12 or newer (queue and publishing).
 
 ```bash
-git clone https://github.com/inematds/maquina-de-cortes ~/projetos/maquina-de-cortes && cd ~/projetos/maquina-de-cortes
+git clone https://github.com/inematds/x4v-maquina-de-cortes ~/projetos/x4v-maquina-de-cortes && cd ~/projetos/x4v-maquina-de-cortes
 cp maquinas/_exemplo.yaml maquinas/minhalive.yaml   # live stream channel, folder and channels that can receive
 ./cortes.py cortar minhalive CODIGO_DO_VIDEO --tipo viral --ia melhor   # with "entregar: false": preview only
 ./cortes.py painel                                  # http://localhost:8241
@@ -68,8 +68,8 @@ cp maquinas/_exemplo.yaml maquinas/minhalive.yaml   # live stream channel, folde
 Like what you saw? Set `entregar: true` in the config file, install the dashboard and the timer, and click **Liberar a máquina** (Start the machine):
 
 ```bash
-cp systemd/maquina-de-cortes* ~/.config/systemd/user/ && systemctl --user daemon-reload
-systemctl --user enable --now maquina-de-cortes-painel.service maquina-de-cortes@minhalive.timer
+cp systemd/x4v* ~/.config/systemd/user/ && systemctl --user daemon-reload
+systemctl --user enable --now x4v-painel.service x4v@minhalive.timer
 ```
 
 **AI models.** Each step uses a tier from the file `~/.config/inema/modelos.env`. Create it with your subscription's models:
@@ -117,9 +117,9 @@ There are two places: the machine's config file controls clipping; the channel's
 
 The config file is read on every run: there's no need to restart anything. What was chosen in the dashboard overrides the config file.
 
-**Another source channel:** copy the sample to `maquinas/<nome>.yaml`, run `./cortes.py comecar <nome>` and turn on the timer with `systemctl --user enable --now maquina-de-cortes@<nome>.timer`.
+**Another source channel:** copy the sample to `maquinas/<nome>.yaml`, run `./cortes.py comecar <nome>` and turn on the timer with `systemctl --user enable --now x4v@<nome>.timer`.
 
-**Run time:** `systemd/maquina-de-cortes@.timer`, copied to `~/.config/systemd/user/`. After changing it, run `systemctl --user daemon-reload` and restart the timer.
+**Run time:** `systemd/x4v@.timer`, copied to `~/.config/systemd/user/`. After changing it, run `systemctl --user daemon-reload` and restart the timer.
 
 **Publishing times, social networks and thumbnails:** `canais/<canal>.yaml` in yt-pub-x3. Publishing times can also be changed in its dashboard, on port 8090.
 
@@ -187,4 +187,4 @@ Tests: `python3 -m unittest tests.test_cortes` (no AI, network, GPU or publishin
 
 ## Version
 
-0.4.4.
+0.4.5.

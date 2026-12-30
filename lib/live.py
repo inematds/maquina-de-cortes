@@ -63,7 +63,7 @@ def whisper(entrada, saida, palavras=False, timeout=6 * 3600):
     iv = config.inemavox()
     os.makedirs(saida, exist_ok=True)
     cmd = [os.path.join(iv, 'venv/bin/python'), 'transcrever_v1.py', '--in', entrada, '--outdir', saida, '--whisper-model', 'large-v3', '--src', 'pt']
-    r = gpu('maquina-de-cortes', cmd + (['--words'] if palavras else []), timeout, cwd=iv)
+    r = gpu('x4v', cmd + (['--words'] if palavras else []), timeout, cwd=iv)
     if r.returncode or not os.path.exists(os.path.join(saida, 'words.json' if palavras else 'transcript.json')):
         raise ErroLive(f'a transcrição falhou (código {r.returncode}): {(r.stdout + r.stderr)[-300:]}')
     return saida

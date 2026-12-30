@@ -1,0 +1,12 @@
+[Unit]
+Description=x4v (máquina de cortes): painel em http://localhost:8241
+
+[Service]
+WorkingDirectory=%h/projetos/x4v-maquina-de-cortes
+Environment=PATH=%h/.local/bin:%h/.npm-global/bin:%h/.deno/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/projetos/x4v-maquina-de-cortes/cortes.py painel
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,4 +1,4 @@
-# maquina-de-cortes
+# x4v-maquina-de-cortes
 
 Leia `docs/REGRAS.md` antes de mexer: regra de saída, tipos de corte e travas.
 IA somente pela assinatura, por nível do `~/.config/inema/modelos.env`. Nenhuma API de modelo.
